@@ -1,6 +1,6 @@
 ---
 title: Rich text JSON
-description: wordhugRichText finds groups in rich text stored as JSON, such as ProseMirror, TipTap, Lexical, Contentful or Sanity.
+description: linesetRichText finds groups in rich text stored as JSON, such as ProseMirror, TipTap, Lexical, Contentful or Sanity.
 ---
 
 For rich text stored as JSON, such as ProseMirror, TipTap, Storyblok, Lexical, Payload, Strapi, Contentful or Sanity. These store a paragraph as a list of nodes, one for each change in formatting, plus nodes that aren't text, such as links or mentions:
@@ -12,7 +12,7 @@ For rich text stored as JSON, such as ProseMirror, TipTap, Storyblok, Lexical, P
 " hơn"                    none
 ```
 
-`wordhugRichText` reads the text of all those nodes as one sentence, finds the groups, cuts the nodes at the brackets and puts each group's nodes in a group node. Every piece keeps its own formatting:
+`linesetRichText` reads the text of all those nodes as one sentence, finds the groups, cuts the nodes at the brackets and puts each group's nodes in a group node. Every piece keeps its own formatting:
 
 ```
 "Mẹo chọn đồ giúp bạn "   none
@@ -25,11 +25,11 @@ group
 It works on one paragraph at a time. For most formats there's nothing to configure:
 
 ```ts
-import { wordhugRichText } from "wordhug";
+import { linesetRichText } from "lineset";
 
-wordhugRichText(paragraph.content); // ProseMirror, TipTap, Storyblok, Lexical, Payload, Strapi
-wordhugRichText(paragraph.content, { textField: "value" }); // Contentful, DatoCMS
-wordhugRichText(block.children, { keyField: "_key" }); // Sanity
+linesetRichText(paragraph.content); // ProseMirror, TipTap, Storyblok, Lexical, Payload, Strapi
+linesetRichText(paragraph.content, { textField: "value" }); // Contentful, DatoCMS
+linesetRichText(block.children, { keyField: "_key" }); // Sanity
 ```
 
 ## Options
@@ -37,7 +37,7 @@ wordhugRichText(block.children, { keyField: "_key" }); // Sanity
 | Option | Default | What it's for |
 | --- | --- | --- |
 | `textField` | `"text"` | The field a text node keeps its text in. |
-| `keyField` | none | A field to keep unique, such as Sanity's `_key`. Cut pieces get `abc`, `abc-1`, `abc-2`, and groups get `wordhug-0`, `wordhug-1`. |
+| `keyField` | none | A field to keep unique, such as Sanity's `_key`. Cut pieces get `abc`, `abc-1`, `abc-2`, and groups get `lineset-0`, `lineset-1`. |
 | `isText(node)` | has a string in `textField` and isn't inline code | Which nodes are text. Other nodes, such as link nodes, mentions, images and inline code, are kept whole: a group can contain them, and brackets inside them are not read. Inline code is recognised by a `code` mark, `code: true` or Lexical's code format. |
 | `isLink(node)` | none | For formats that store links as marks (Sanity, Storyblok, TipTap): which text nodes are part of a link. A group that would cut a link in two keeps its brackets as text instead. |
 | `onWarning(message)` | none | Called when brackets are kept as text because of a link. |
@@ -54,14 +54,14 @@ Call it for each paragraph, heading or list item in your own loop, since every f
 // ProseMirror and TipTap JSON, including lists and quotes
 const hug = (node) =>
   node.content?.some((child) => child.type === "text")
-    ? { ...node, content: wordhugRichText(node.content) }
+    ? { ...node, content: linesetRichText(node.content) }
     : node.content
       ? { ...node, content: node.content.map(hug) }
       : node;
 
 // Sanity: every block of a Portable Text field
 const blocks = body.map((block) =>
-  block._type === "block" ? { ...block, children: wordhugRichText(block.children, { keyField: "_key" }) } : block,
+  block._type === "block" ? { ...block, children: linesetRichText(block.children, { keyField: "_key" }) } : block,
 );
 ```
 
@@ -71,13 +71,13 @@ Render a group as an inline-block element, the same way your renderer draws bold
 
 ```tsx
 // Sanity, with @portabletext/react
-const children = wordhugRichText(block.children, {
+const children = linesetRichText(block.children, {
   keyField: "_key",
-  createGroup: (children) => ({ _type: "wordhug", children }),
+  createGroup: (children) => ({ _type: "lineset", children }),
 });
 const components = {
   types: {
-    wordhug: ({ value }) => (
+    lineset: ({ value }) => (
       <span style={{ display: "inline-block" }}>
         <PortableText value={{ _type: "block", _key: value._key, style: "normal", markDefs: block.markDefs, children: value.children }} />
       </span>
@@ -86,16 +86,16 @@ const components = {
 };
 
 // Contentful, with @contentful/rich-text-react-renderer: a group is an inline node
-const content = wordhugRichText(paragraph.content, {
+const content = linesetRichText(paragraph.content, {
   textField: "value",
-  createGroup: (content) => ({ nodeType: "wordhug", data: {}, content }),
+  createGroup: (content) => ({ nodeType: "lineset", data: {}, content }),
 });
-// renderNode: { wordhug: (node, children) => <span style={{ display: "inline-block" }}>{children}</span> }
+// renderNode: { lineset: (node, children) => <span style={{ display: "inline-block" }}>{children}</span> }
 
 // TipTap or ProseMirror: their schemas reject unknown nodes, so mark each group's text instead
-const content = wordhugRichText(paragraph.content, {
+const content = linesetRichText(paragraph.content, {
   createGroup: (children, { key }) =>
-    children.map((node) => ({ ...node, marks: [...(node.marks ?? []), { type: "wordhug", attrs: { id: key } }] })),
+    children.map((node) => ({ ...node, marks: [...(node.marks ?? []), { type: "lineset", attrs: { id: key } }] })),
 });
-// and add a "wordhug" mark to the schema that renders <span style="display: inline-block">
+// and add a "lineset" mark to the schema that renders <span style="display: inline-block">
 ```

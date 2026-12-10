@@ -1,24 +1,24 @@
 ---
 title: Astro
-description: The WordHug component and wordhug() function for Astro, and wordhug in Astro's markdown.
+description: The LineSet component and lineset() function for Astro, and lineset in Astro's markdown.
 ---
 
-import WordHug from "wordhug/astro";
+import LineSet from "lineset/astro";
 import Demo from "../../../components/Demo.astro";
 
 ```astro
 ---
-import WordHug from "wordhug/astro";
+import LineSet from "lineset/astro";
 ---
 
-<h1><WordHug>Fresh bread [delivered daily] to [your door]</WordHug></h1>
+<h1><LineSet>Fresh bread [delivered daily] to [your door]</LineSet></h1>
 ```
 
 <Demo label="Astro" width={18}>
-  <p><WordHug>Fresh bread [delivered daily] to [your door]</WordHug></p>
+  <p><LineSet>Fresh bread [delivered daily] to [your door]</LineSet></p>
 </Demo>
 
-The component renders static HTML with no client JavaScript. It's the default export, and also exported by name: `import { WordHug } from "wordhug/astro"`.
+The component renders static HTML with no client JavaScript. It's the default export, and also exported by name: `import { LineSet } from "lineset/astro"`.
 
 ## Props
 
@@ -35,23 +35,23 @@ The component renders static HTML with no client JavaScript. It's the default ex
 Elements and `{expressions}` in the children stay where they are, and a group can contain them:
 
 ```astro
-<p><WordHug class="nowrap">Buy [only <strong>{price}</strong> today]</WordHug></p>
+<p><LineSet class="nowrap">Buy [only <strong>{price}</strong> today]</LineSet></p>
 ```
 
 Astro hands children to a component as rendered HTML, so the component reads brackets in the text only. A group can start in one formatting element and end in another, as in `[only <strong>$9] today</strong>`: the element is split at the bracket, and in development a console warning says when a link is in the way (see [Parsing rules](/parsing-rules/#groups-across-formatting)). Code, `<pre>`, `<script>`, `<style>` and hydrated islands are left alone, so islands still hydrate.
 
-Use `text` when the text comes from a variable: `<WordHug text={post.title} />`.
+Use `text` when the text comes from a variable: `<LineSet text={post.title} />`.
 
-## `wordhug()`
+## `lineset()`
 
 Returns the same output as an HTML string, with the text escaped, for `set:html`. It takes plain text, like the `text` prop. Options are `as`, `class` and `style`:
 
 ```astro
 ---
-import { wordhug } from "wordhug/astro";
+import { lineset } from "lineset/astro";
 ---
 
-<p set:html={wordhug("Fresh bread [delivered daily]", { class: "nowrap" })} />
+<p set:html={lineset("Fresh bread [delivered daily]", { class: "nowrap" })} />
 ```
 
 ## Markdown and MDX
@@ -60,9 +60,9 @@ For content collections and `.md` or `.mdx` pages, add the [rehype plugin](/guid
 
 ```js
 // astro.config.mjs
-import rehypeWordhug from "wordhug/rehype";
+import rehypeLineset from "lineset/rehype";
 
-export default { markdown: { rehypePlugins: [rehypeWordhug] } };
+export default { markdown: { rehypePlugins: [rehypeLineset] } };
 ```
 
 Astro 7 renders markdown with its new default processor, which doesn't run rehype plugins. Install `@astrojs/markdown-remark` so `rehypePlugins` work:
@@ -71,4 +71,4 @@ Astro 7 renders markdown with its new default processor, which doesn't run rehyp
 npm install @astrojs/markdown-remark
 ```
 
-These docs are built that way: their own markdown goes through wordhug.
+These docs are built that way: their own markdown goes through lineset.

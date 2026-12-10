@@ -1,22 +1,22 @@
 ---
 title: Markdown
-description: wordhug/rehype lets writers use brackets in markdown, MDX and unified pipelines.
+description: lineset/rehype lets writers use brackets in markdown, MDX and unified pipelines.
 ---
 
-`wordhug/rehype` is a [rehype](https://github.com/rehypejs/rehype) plugin, for markdown and anything else that goes through unified, such as Astro's markdown, MDX and many CMS pipelines. Writers put brackets in their markdown and groups come out in the HTML.
+`lineset/rehype` is a [rehype](https://github.com/rehypejs/rehype) plugin, for markdown and anything else that goes through unified, such as Astro's markdown, MDX and many CMS pipelines. Writers put brackets in their markdown and groups come out in the HTML.
 
 ```ts
 import rehypeStringify from "rehype-stringify";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
-import rehypeWordhug from "wordhug/rehype";
+import rehypeLineset from "lineset/rehype";
 
 const html = String(
   await unified()
     .use(remarkParse)
     .use(remarkRehype)
-    .use(rehypeWordhug, { class: "nowrap" })
+    .use(rehypeLineset, { class: "nowrap" })
     .use(rehypeStringify)
     .process("Fresh bread [delivered daily] to [your door]"),
 );
@@ -28,9 +28,9 @@ Add it to the rehype plugins of your markdown setup:
 
 ```js
 // astro.config.mjs
-import rehypeWordhug from "wordhug/rehype";
+import rehypeLineset from "lineset/rehype";
 
-export default { markdown: { rehypePlugins: [rehypeWordhug] } };
+export default { markdown: { rehypePlugins: [rehypeLineset] } };
 ```
 
 Astro 7 renders markdown with its new default processor, which doesn't run rehype plugins. Install `@astrojs/markdown-remark` so `rehypePlugins` work:
@@ -41,14 +41,14 @@ npm install @astrojs/markdown-remark
 
 ```js
 // @next/mdx, @mdx-js/mdx and most other MDX setups
-import rehypeWordhug from "wordhug/rehype";
+import rehypeLineset from "lineset/rehype";
 
-const options = { rehypePlugins: [rehypeWordhug] };
+const options = { rehypePlugins: [rehypeLineset] };
 ```
 
 ## Options
 
-The same as [`wordhugHtml`](/guides/html/): `as` (tag name), `class` and `style`.
+The same as [`linesetHtml`](/guides/html/): `as` (tag name), `class` and `style`.
 
 ## What gets read
 

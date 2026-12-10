@@ -7,11 +7,11 @@ const require = createRequire(import.meta.url);
 const pkg = require("../package.json");
 
 const expected = {
-  ".": ["parseBrackets", "wordhugHtml", "wordhugRichText", "renderToHtml"],
-  "./react": ["WordHug", "wordhug"],
-  "./vue": ["WordHug", "wordhug"],
-  "./solid": ["WordHug", "wordhug"],
-  "./rehype": ["default", "rehypeWordhug"],
+  ".": ["parseBrackets", "linesetHtml", "linesetRichText", "renderToHtml"],
+  "./react": ["LineSet", "lineset"],
+  "./vue": ["LineSet", "lineset"],
+  "./solid": ["LineSet", "lineset"],
+  "./rehype": ["default", "rehypeLineset"],
   // Svelte and Astro ship as source and need their compilers, so only their files are checked.
 };
 
@@ -41,7 +41,7 @@ for (const [subpath, target] of Object.entries(pkg.exports)) {
 
 // Internal, used only by the Astro component through the private `#markup` import.
 const root = await import(pkg.name);
-if ("wordhugMarkup" in root) fail(`${pkg.name}: wordhugMarkup should not be exported`);
+if ("linesetMarkup" in root) fail(`${pkg.name}: linesetMarkup should not be exported`);
 await access(new URL(`../${pkg.imports["#markup"]}`, import.meta.url)).catch(() => fail("missing the #markup file"));
 
 for (const subpath of Object.keys(expected)) {

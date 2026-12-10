@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { createComponent } from "solid-js";
 import { renderToString } from "@solidjs/web";
-import { WordHug, wordhug, type WordHugProps } from "../src/solid";
+import { LineSet, lineset, type LineSetProps } from "../src/solid";
 
-const ssr = (props: WordHugProps) => renderToString(() => createComponent(WordHug, props));
+const ssr = (props: LineSetProps) => renderToString(() => createComponent(LineSet, props));
 
-describe("Solid WordHug", () => {
+describe("Solid LineSet", () => {
   it("wraps groups in inline-block spans", () => {
     expect(ssr({ children: "Hello [big world] today" })).toMatch(
       /^Hello <span _hk=\S+ style="display:inline-block">big world<\/span> today$/,
@@ -35,19 +35,19 @@ describe("Solid WordHug", () => {
   });
 });
 
-describe("Solid wordhug", () => {
+describe("Solid lineset", () => {
   it("returns an element that renders like the component", () => {
-    expect(renderToString(() => wordhug("Hello [big world] today"))).toMatch(
+    expect(renderToString(() => lineset("Hello [big world] today"))).toMatch(
       /^Hello <span _hk=\S+ style="display:inline-block">big world<\/span> today$/,
     );
   });
 
   it("takes as, class and style options", () => {
-    const html = renderToString(() => wordhug("[a [b]]", { as: "b", class: "nowrap", style: null }));
+    const html = renderToString(() => lineset("[a [b]]", { as: "b", class: "nowrap", style: null }));
     expect(html.replace(/ _hk=\S+/g, "")).toBe('<b class="nowrap">a <b class="nowrap">b</b></b>');
   });
 
   it("returns null for empty text", () => {
-    for (const value of [null, undefined, ""]) expect(wordhug(value)).toBeNull();
+    for (const value of [null, undefined, ""]) expect(lineset(value)).toBeNull();
   });
 });

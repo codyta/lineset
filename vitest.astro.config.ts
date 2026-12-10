@@ -5,7 +5,7 @@ import { getViteConfig } from "astro/config";
 export default getViteConfig({
   resolve: {
     alias: {
-      wordhug: fileURLToPath(new URL("./src/index.ts", import.meta.url)),
+      lineset: fileURLToPath(new URL("./src/index.ts", import.meta.url)),
       "#markup": fileURLToPath(new URL("./src/markup.ts", import.meta.url)),
     },
   },

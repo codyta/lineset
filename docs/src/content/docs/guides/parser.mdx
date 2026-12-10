@@ -3,10 +3,10 @@ title: Parser
 description: parseBrackets returns the tree, so you can render groups any way you like.
 ---
 
-The parser is exported from the package root, which imports no framework, so you can render the tree however you like: in a framework wordhug doesn't cover, in a canvas, or in a native app.
+The parser is exported from the package root, which imports no framework, so you can render the tree however you like: in a framework lineset doesn't cover, in a canvas, or in a native app.
 
 ```ts
-import { parseBrackets } from "wordhug";
+import { parseBrackets } from "lineset";
 
 parseBrackets("Hello [big world] today");
 // [
@@ -34,14 +34,14 @@ interface GroupNode {
 }
 ```
 
-`Node`, `TextNode` and `GroupNode` are exported from `wordhug`.
+`Node`, `TextNode` and `GroupNode` are exported from `lineset`.
 
 ## Rendering the tree
 
 A renderer is a few lines. For example, to an HTML string with your own class:
 
 ```ts
-import { parseBrackets, type Node } from "wordhug";
+import { parseBrackets, type Node } from "lineset";
 
 const escape = (text: string) => text.replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
 
@@ -51,4 +51,4 @@ const render = (nodes: Node[]): string =>
     .join("");
 ```
 
-For HTML, [`wordhugHtml`](/guides/html/) already does this, with escaping.
+For HTML, [`linesetHtml`](/guides/html/) already does this, with escaping.

@@ -1,21 +1,21 @@
 ---
 title: Svelte
-description: The WordHug component and wordhug() function for Svelte 5.
+description: The LineSet component and lineset() function for Svelte 5.
 ---
 
-import { WordHug } from "wordhug/svelte";
+import { LineSet } from "lineset/svelte";
 import Demo from "../../../components/Demo.astro";
 
 ```svelte
 <script>
-  import { WordHug } from "wordhug/svelte";
+  import { LineSet } from "lineset/svelte";
 </script>
 
-<h1><WordHug text="Fresh bread [delivered daily] to [your door]" /></h1>
+<h1><LineSet text="Fresh bread [delivered daily] to [your door]" /></h1>
 ```
 
 <Demo label="Svelte" width={18}>
-  <p><WordHug text="Fresh bread [delivered daily] to [your door]" /></p>
+  <p><LineSet text="Fresh bread [delivered daily] to [your door]" /></p>
 </Demo>
 
 Requires Svelte 5. The component ships as source and is compiled by your build, like your own components.
@@ -31,14 +31,14 @@ Requires Svelte 5. The component ships as source and is compiled by your build, 
 
 The text goes in the `text` prop rather than the children, because a Svelte 5 snippet can't be read as text.
 
-## `wordhug()`
+## `lineset()`
 
 Returns the same output as an HTML string, with the text escaped, for `{@html}`. Options are `as`, `class` and `style`, as for the component:
 
 ```svelte
 <script>
-  import { wordhug } from "wordhug/svelte";
+  import { lineset } from "lineset/svelte";
 </script>
 
-<h1>{@html wordhug("Fresh bread [delivered daily]", { class: "nowrap" })}</h1>
+<h1>{@html lineset("Fresh bread [delivered daily]", { class: "nowrap" })}</h1>
 ```

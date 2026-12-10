@@ -1,16 +1,16 @@
 ---
 title: Solid
-description: The WordHug component and wordhug() function for Solid 2.
+description: The LineSet component and lineset() function for Solid 2.
 ---
 
 import SolidDemo from "../../../components/SolidDemo.astro";
 import Demo from "../../../components/Demo.astro";
 
 ```tsx
-import { WordHug } from "wordhug/solid";
+import { LineSet } from "lineset/solid";
 
 <h1>
-  <WordHug class="nowrap">{"Fresh bread [delivered daily] to [your door]"}</WordHug>
+  <LineSet class="nowrap">{"Fresh bread [delivered daily] to [your door]"}</LineSet>
 </h1>;
 ```
 
@@ -35,21 +35,21 @@ Requires Solid 2 (`solid-js` and `@solidjs/web`). The component needs no JSX com
 Strings and numbers in the children are joined into one text, so signals work inside brackets:
 
 ```tsx
-<WordHug>Hello [{name()}], you have [{count()} new messages]</WordHug>
+<LineSet>Hello [{name()}], you have [{count()} new messages]</LineSet>
 ```
 
 Elements stay where they are, and a group can contain them: each element is one unit that is never split. Brackets inside an element are not read, so a group can't start in one element and end in another.
 
 ```tsx
-<WordHug>Fresh bread for [only <strong>{price()}</strong> a loaf]</WordHug>
+<LineSet>Fresh bread for [only <strong>{price()}</strong> a loaf]</LineSet>
 ```
 
-## `wordhug()`
+## `lineset()`
 
-Returns the same output as a `JSX.Element`, for props that take an element or text built in a loop. It reads its arguments once, so call it inside JSX (`{wordhug(title())}`) or a memo to keep it reactive:
+Returns the same output as a `JSX.Element`, for props that take an element or text built in a loop. It reads its arguments once, so call it inside JSX (`{lineset(title())}`) or a memo to keep it reactive:
 
 ```tsx
-import { wordhug } from "wordhug/solid";
+import { lineset } from "lineset/solid";
 
-<Button label={wordhug("Save [all changes]", { class: "nowrap" })} />;
+<Button label={lineset("Save [all changes]", { class: "nowrap" })} />;
 ```

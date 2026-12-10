@@ -1,3 +1,3 @@
-export { default, default as WordHug } from "./WordHug.astro";
-// The Astro function returns an escaped HTML string, for `<p set:html={wordhug(text)} />`.
-export { wordhugHtml as wordhug } from "wordhug";
+export { default, default as LineSet } from "./LineSet.astro";
+// The Astro function returns an escaped HTML string, for `<p set:html={lineset(text)} />`.
+export { linesetHtml as lineset } from "lineset";

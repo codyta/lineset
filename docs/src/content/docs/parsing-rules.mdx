@@ -1,6 +1,6 @@
 ---
 title: Parsing rules
-description: How wordhug reads brackets, nesting, whitespace and escapes.
+description: How lineset reads brackets, nesting, whitespace and escapes.
 ---
 
 Every framework, the HTML string and the markdown plugin follow the same rules.
@@ -39,7 +39,7 @@ How many backslashes you type depends on where the text is written:
 In React, Vue and Solid, the children can contain elements as well as text. Elements stay where they are, and a group can contain them: each element is one unit that is never split. Brackets inside an element are not read, so a group can't start in one element and end in another.
 
 ```tsx
-<WordHug>Fresh bread for [only <strong>$3</strong> a loaf]</WordHug>
+<LineSet>Fresh bread for [only <strong>$3</strong> a loaf]</LineSet>
 ```
 
 ## Groups across formatting

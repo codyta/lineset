@@ -1,6 +1,6 @@
-# wordhug
+# lineset
 
-A small library: `<WordHug>` wraps `[bracketed phrases]` in inline-block spans so they wrap as one unit. `parseBrackets` (in `src/parse.ts`) is the framework-free parser and `wordhugHtml` (`src/html.ts`) renders it to an escaped HTML string; `wordhugRichText` (`src/rich-text.ts`) finds groups in rich text JSON (lists of spans with marks) through accessors the caller passes. All three are exported from the package root. `wordhugMarkup` (`src/markup.ts`) does the same for input that is already HTML, reading brackets only in its text. It is internal, not exported: the Astro component imports it for its children through the private `#markup` import (`imports` in `package.json`, built by tsup as `dist/markup.js`, aliased to `src/markup.ts` in `vitest.astro.config.ts` and the docs). Each framework has its own subpath export: `src/react.tsx`, `src/vue.ts`, `src/solid.ts` (Solid 2, no JSX compiler needed), `src/svelte/` and `src/astro/`. The Svelte and Astro components ship as source (copied to `dist/` by `scripts/copy-components.mjs`) and import the parser from `"wordhug"`, which `vitest.config.ts` aliases to `src/index.ts`. Published to npm as `wordhug`.
+A small library: `<LineSet>` wraps `[bracketed phrases]` in inline-block spans so they wrap as one unit. `parseBrackets` (in `src/parse.ts`) is the framework-free parser and `linesetHtml` (`src/html.ts`) renders it to an escaped HTML string; `linesetRichText` (`src/rich-text.ts`) finds groups in rich text JSON (lists of spans with marks) through accessors the caller passes. All three are exported from the package root. `linesetMarkup` (`src/markup.ts`) does the same for input that is already HTML, reading brackets only in its text. It is internal, not exported: the Astro component imports it for its children through the private `#markup` import (`imports` in `package.json`, built by tsup as `dist/markup.js`, aliased to `src/markup.ts` in `vitest.astro.config.ts` and the docs). Each framework has its own subpath export: `src/react.tsx`, `src/vue.ts`, `src/solid.ts` (Solid 2, no JSX compiler needed), `src/svelte/` and `src/astro/`. The Svelte and Astro components ship as source (copied to `dist/` by `scripts/copy-components.mjs`) and import the parser from `"lineset"`, which `vitest.config.ts` aliases to `src/index.ts`. Published to npm as `lineset`.
 
 ## Commands
 
@@ -8,9 +8,9 @@ A small library: `<WordHug>` wraps `[bracketed phrases]` in inline-block spans s
 - `npm run test:browser`: layout tests in headless Chromium (`test/*.browser.test.tsx`, `vitest.browser.config.ts`) that check groups really stay on one line. Needs `npx playwright install chromium` once. CI runs it on Node 24
 - `npm run typecheck`: `tsc --noEmit`
 - `npm run build`: tsup, writes ESM, CJS and types to `dist/`, then copies the Svelte and Astro components
-- `npm run check:package`: after a build, checks every `exports` entry resolves from `dist/` via `import` and `require`, then runs publint and Are the Types Wrong (`attw`). attw skips `wordhug/astro` (TypeScript can't resolve `.astro` files) and the CJS-to-ESM rule (Svelte is ESM-only). `typesVersions` in `package.json` must list every typed subpath, or types break under `"moduleResolution": "node"`
-- Docs site: `docs/` is an Astro Starlight site with its own `package.json` (`npm install --prefix docs`, then `npm run dev --prefix docs` or `npm run build --prefix docs`). It imports wordhug from `src/` through Vite aliases, renders live examples with each framework (Solid 2 at build time in `SolidDemo.astro`, since Astro's Solid integration is Solid 1 only), runs its own markdown through `wordhug/rehype`, and generates the API reference from the TSDoc in `src/` with `starlight-typedoc` (module names come from the `@module` tags). It is hosted outside GitHub, served from the site root (no `base`), so internal links start at `/`. It isn't published to npm and needs no changeset, but when a feature, prop or parsing rule changes, update its docs page in the same PR as the README
-- `npm run bench`: after a build, times `wordhugRichText` on large inputs (`scripts/bench-rich-text.mjs`). Run it before and after changing the rich text or parsing code
+- `npm run check:package`: after a build, checks every `exports` entry resolves from `dist/` via `import` and `require`, then runs publint and Are the Types Wrong (`attw`). attw skips `lineset/astro` (TypeScript can't resolve `.astro` files) and the CJS-to-ESM rule (Svelte is ESM-only). `typesVersions` in `package.json` must list every typed subpath, or types break under `"moduleResolution": "node"`
+- Docs site: `docs/` is an Astro Starlight site with its own `package.json` (`npm install --prefix docs`, then `npm run dev --prefix docs` or `npm run build --prefix docs`). It imports lineset from `src/` through Vite aliases, renders live examples with each framework (Solid 2 at build time in `SolidDemo.astro`, since Astro's Solid integration is Solid 1 only), runs its own markdown through `lineset/rehype`, and generates the API reference from the TSDoc in `src/` with `starlight-typedoc` (module names come from the `@module` tags). It is hosted outside GitHub, served from the site root (no `base`), so internal links start at `/`. It isn't published to npm and needs no changeset, but when a feature, prop or parsing rule changes, update its docs page in the same PR as the README
+- `npm run bench`: after a build, times `linesetRichText` on large inputs (`scripts/bench-rich-text.mjs`). Run it before and after changing the rich text or parsing code
 - `npm run changeset`: add a changeset (interactive)
 
 Run typecheck and tests before finishing any code change.
@@ -29,7 +29,7 @@ Every change that affects what users of the package get (anything in `src/`, `pa
 
 ```md
 ---
-"wordhug": minor
+"lineset": minor
 ---
 
 Add `foo` prop to control bar.
@@ -57,8 +57,8 @@ After 1.0, follow normal semver: breaking changes are `major`.
 
 ### One-time setup (done by the maintainer, not Claude)
 
-- npm: the package must exist before trusted publishing can be configured, so the first `0.1.0` publish is done by hand (`npm publish`). Then on npmjs.com, package settings → Trusted publishing: GitHub Actions, repository `codyta/wordhug`, workflow `release.yml`, "Allow npm publish" ticked.
-- GitHub App for releases: a GitHub App owned by the maintainer, with repository permissions Contents and Pull requests set to read & write, installed on `codyta/wordhug` only. Its Client ID is the repository variable `RELEASE_APP_CLIENT_ID` and its private key the repository secret `RELEASE_APP_PRIVATE_KEY`. Without them the `version` job fails.
+- npm: the package must exist before trusted publishing can be configured, so the first `0.1.0` publish is done by hand (`npm publish`). Then on npmjs.com, package settings → Trusted publishing: GitHub Actions, repository `codyta/lineset`, workflow `release.yml`, "Allow npm publish" ticked.
+- GitHub App for releases: a GitHub App owned by the maintainer, with repository permissions Contents and Pull requests set to read & write, installed on `codyta/lineset` only. Its Client ID is the repository variable `RELEASE_APP_CLIENT_ID` and its private key the repository secret `RELEASE_APP_PRIVATE_KEY`. Without them the `version` job fails.
 
 ## Repository safeguards
 
@@ -71,6 +71,6 @@ After 1.0, follow normal semver: breaking changes are `major`.
 ## Conventions
 
 - Keep the package free of runtime dependencies; frameworks are optional peer dependencies only, and the package root must never import one.
-- The React `WordHug` must stay hook-free with no `"use client"`, so it works in React Server Components.
+- The React `LineSet` must stay hook-free with no `"use client"`, so it works in React Server Components.
 - Keep the framework components' behaviour in step: a parsing or prop change applies to every adapter and its tests.
 - When parsing rules or props change, update the README's "Parsing rules" or the framework's usage section in the same change.

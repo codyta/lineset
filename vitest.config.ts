@@ -3,7 +3,7 @@ import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { defineConfig } from "vitest/config";
 
 // Svelte and Astro components import the parser from the package itself.
-const alias = { wordhug: fileURLToPath(new URL("./src/index.ts", import.meta.url)) };
+const alias = { lineset: fileURLToPath(new URL("./src/index.ts", import.meta.url)) };
 
 export default defineConfig({
   plugins: [svelte()],

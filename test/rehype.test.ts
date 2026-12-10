@@ -4,22 +4,22 @@ import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
-import rehypeWordhug, { type RehypeWordhugOptions } from "../src/rehype";
+import rehypeLineset, { type RehypeLinesetOptions } from "../src/rehype";
 
-const md = (markdown: string, options?: RehypeWordhugOptions) =>
+const md = (markdown: string, options?: RehypeLinesetOptions) =>
   String(
     unified()
       .use(remarkParse)
       .use(remarkGfm)
       .use(remarkRehype)
-      .use(rehypeWordhug, options)
+      .use(rehypeLineset, options)
       .use(rehypeStringify)
       .processSync(markdown),
   );
 
 const SPAN = '<span style="display: inline-block">';
 
-describe("rehypeWordhug", () => {
+describe("rehypeLineset", () => {
   it("wraps bracketed phrases in inline-block spans", () => {
     expect(md("Fresh bread [delivered daily] to [your door]")).toBe(
       `<p>Fresh bread ${SPAN}delivered daily</span> to ${SPAN}your door</span></p>`,
@@ -64,7 +64,7 @@ describe("rehypeWordhug", () => {
   });
 
   it("turns a double backslash before a bracket into a literal bracket", () => {
-    // Markdown turns `\\` into `\`, leaving `\[` for wordhug.
+    // Markdown turns `\\` into `\`, leaving `\[` for lineset.
     expect(md("Quote \\\\[sic\\\\] [here]")).toBe(`<p>Quote [sic] ${SPAN}here</span></p>`);
   });
 
@@ -75,7 +75,7 @@ describe("rehypeWordhug", () => {
   });
 
   it("rejects tag names that are not plain element names", () => {
-    expect(() => rehypeWordhug({ as: "span onclick" })).toThrow(TypeError);
+    expect(() => rehypeLineset({ as: "span onclick" })).toThrow(TypeError);
   });
 
   describe("groups across formatting", () => {
@@ -104,7 +104,7 @@ describe("rehypeWordhug", () => {
         ],
       };
       const messages: string[] = [];
-      rehypeWordhug()(tree, { message: (reason: string) => messages.push(reason) });
+      rehypeLineset()(tree, { message: (reason: string) => messages.push(reason) });
       expect(tree.children.map((child) => ("value" in child ? child.value : child.tagName))).toEqual(["[a ", "a"]);
       expect(messages).toHaveLength(1);
       expect(messages[0]).toContain("<a> can't be split");
@@ -112,7 +112,7 @@ describe("rehypeWordhug", () => {
   });
 });
 
-describe("rehypeWordhug whitespace", () => {
+describe("rehypeLineset whitespace", () => {
   it("keeps the spaces at the edges of an inline element", () => {
     const tree = {
       type: "root",
@@ -129,7 +129,7 @@ describe("rehypeWordhug whitespace", () => {
         },
       ],
     };
-    rehypeWordhug()(tree);
+    rehypeLineset()(tree);
     const em = tree.children[0]!.children[1] as { children: { type: string; value?: string }[] };
     expect(em.children.map((child) => child.value ?? child.type)).toEqual([" ", "element", " "]);
   });

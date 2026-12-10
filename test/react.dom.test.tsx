@@ -1,15 +1,15 @@
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ReactNode } from "react";
-import { WordHug, wordhug } from "../src/react";
+import { LineSet, lineset } from "../src/react";
 
 afterEach(cleanup);
 
-describe("WordHug", () => {
+describe("LineSet", () => {
   it("wraps groups in inline-block spans with spaces only between words", () => {
     const { container } = render(
       <p>
-        <WordHug>{"Hello [big world] today"}</WordHug>
+        <LineSet>{"Hello [big world] today"}</LineSet>
       </p>,
     );
     expect(container.innerHTML).toBe(
@@ -20,8 +20,8 @@ describe("WordHug", () => {
   it("renders the text prop, which wins over children", () => {
     const { container } = render(
       <>
-        <WordHug text="Hello [big world]" />|<WordHug text="[a]">{"[b]"}</WordHug>|
-        <WordHug text="">{"[c]"}</WordHug>|<WordHug text={null}>{"[d]"}</WordHug>
+        <LineSet text="Hello [big world]" />|<LineSet text="[a]">{"[b]"}</LineSet>|
+        <LineSet text="">{"[c]"}</LineSet>|<LineSet text={null}>{"[d]"}</LineSet>
       </>,
     );
     expect(container.innerHTML).toBe(
@@ -32,18 +32,18 @@ describe("WordHug", () => {
 
   it("drops the default style when style is null", () => {
     const { container } = render(
-      <WordHug className="nowrap" style={null}>
+      <LineSet className="nowrap" style={null}>
         {"[a]"}
-      </WordHug>,
+      </LineSet>,
     );
     expect(container.innerHTML).toBe('<span class="nowrap">a</span>');
   });
 
   it("supports a custom element, className and nesting", () => {
     const { container } = render(
-      <WordHug as="b" className="nowrap" style={{ whiteSpace: "nowrap" }}>
+      <LineSet as="b" className="nowrap" style={{ whiteSpace: "nowrap" }}>
         {"[a [b]]"}
-      </WordHug>,
+      </LineSet>,
     );
     expect(container.innerHTML).toBe(
       '<b class="nowrap" style="white-space: nowrap;">a <b class="nowrap" style="white-space: nowrap;">b</b></b>',
@@ -52,15 +52,15 @@ describe("WordHug", () => {
 
   it("renders nothing for null, undefined and empty input", () => {
     for (const value of [null, undefined, ""]) {
-      const { container } = render(<WordHug>{value}</WordHug>);
+      const { container } = render(<LineSet>{value}</LineSet>);
       expect(container.innerHTML).toBe("");
       cleanup();
     }
   });
 
   it("updates when the text changes", () => {
-    const { container, rerender } = render(<WordHug>{"[a b] c"}</WordHug>);
-    rerender(<WordHug>{"d [e]"}</WordHug>);
+    const { container, rerender } = render(<LineSet>{"[a b] c"}</LineSet>);
+    rerender(<LineSet>{"d [e]"}</LineSet>);
     expect(container.innerHTML).toBe('d <span style="display: inline-block;">e</span>');
   });
 
@@ -69,9 +69,9 @@ describe("WordHug", () => {
       <mark className={className}>{children}</mark>
     );
     const { container } = render(
-      <WordHug as={Mark} className="g">
+      <LineSet as={Mark} className="g">
         {"x [y]"}
-      </WordHug>,
+      </LineSet>,
     );
     expect(container.innerHTML).toBe('x <mark class="g">y</mark>');
   });
@@ -80,9 +80,9 @@ describe("WordHug", () => {
     const name = "big world";
     const count = 3;
     const { container } = render(
-      <WordHug>
+      <LineSet>
         Hello [{name}] and [{count} more]
-      </WordHug>,
+      </LineSet>,
     );
     expect(container.innerHTML).toBe(
       'Hello <span style="display: inline-block;">big world</span> and <span style="display: inline-block;">3 more</span>',
@@ -91,13 +91,13 @@ describe("WordHug", () => {
 
   it("reads text inside arrays and fragments", () => {
     const { container } = render(
-      <WordHug>
+      <LineSet>
         {["a [b", " c]"]}
         <>
           {" d "}
           {"[e]"}
         </>
-      </WordHug>,
+      </LineSet>,
     );
     expect(container.innerHTML).toBe(
       'a <span style="display: inline-block;">b c</span> d <span style="display: inline-block;">e</span>',
@@ -106,20 +106,20 @@ describe("WordHug", () => {
 
   it("drops booleans and null in children", () => {
     const { container } = render(
-      <WordHug>
+      <LineSet>
         Buy
         {false}
         {null} [today]
-      </WordHug>,
+      </LineSet>,
     );
     expect(container.innerHTML).toBe('Buy <span style="display: inline-block;">today</span>');
   });
 
   it("keeps elements in place, inside and outside groups", () => {
     const { container } = render(
-      <WordHug>
+      <LineSet>
         Buy <b>now</b> for [only <em>$9</em> today]
-      </WordHug>,
+      </LineSet>,
     );
     expect(container.innerHTML).toBe(
       'Buy <b>now</b> for <span style="display: inline-block;">only <em>$9</em> today</span>',
@@ -128,9 +128,9 @@ describe("WordHug", () => {
 
   it("does not read brackets inside elements", () => {
     const { container } = render(
-      <WordHug>
+      <LineSet>
         <b>[not a group]</b> [a group]
-      </WordHug>,
+      </LineSet>,
     );
     expect(container.innerHTML).toBe(
       '<b>[not a group]</b> <span style="display: inline-block;">a group</span>',
@@ -139,9 +139,9 @@ describe("WordHug", () => {
 
   it("renders children that are only an element", () => {
     const { container } = render(
-      <WordHug>
+      <LineSet>
         <b>only an element</b>
-      </WordHug>,
+      </LineSet>,
     );
     expect(container.innerHTML).toBe("<b>only an element</b>");
   });
@@ -149,21 +149,21 @@ describe("WordHug", () => {
   it("gives kept elements keys, so React does not warn", () => {
     const errors = vi.spyOn(console, "error").mockImplementation(() => {});
     render(
-      <WordHug>
+      <LineSet>
         {"[a "}
         <b>b</b>
         {" c] "}
         <i>d</i>
-      </WordHug>,
+      </LineSet>,
     );
     expect(errors).not.toHaveBeenCalled();
     errors.mockRestore();
   });
 });
 
-describe("wordhug", () => {
+describe("lineset", () => {
   it("returns a React node that renders like the component", () => {
-    const { container } = render(<p>{wordhug("Hello [big world] today")}</p>);
+    const { container } = render(<p>{lineset("Hello [big world] today")}</p>);
     expect(container.innerHTML).toBe(
       '<p>Hello <span style="display: inline-block;">big world</span> today</p>',
     );
@@ -171,18 +171,18 @@ describe("wordhug", () => {
 
   it("takes the same options as the component", () => {
     const { container } = render(
-      <p>{wordhug("[a [b]]", { as: "b", className: "nowrap", style: null })}</p>,
+      <p>{lineset("[a [b]]", { as: "b", className: "nowrap", style: null })}</p>,
     );
     expect(container.innerHTML).toBe('<p><b class="nowrap">a <b class="nowrap">b</b></b></p>');
   });
 
   it("accepts React children as input", () => {
     const n = 2;
-    const { container } = render(<p>{wordhug(<>x [{n} y]</>)}</p>);
+    const { container } = render(<p>{lineset(<>x [{n} y]</>)}</p>);
     expect(container.innerHTML).toBe('<p>x <span style="display: inline-block;">2 y</span></p>');
   });
 
   it("returns null for empty input", () => {
-    for (const value of [null, undefined, "", false, " ", "[]"]) expect(wordhug(value)).toBeNull();
+    for (const value of [null, undefined, "", false, " ", "[]"]) expect(lineset(value)).toBeNull();
   });
 });

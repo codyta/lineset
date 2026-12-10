@@ -1,22 +1,22 @@
 ---
-title: Why wordhug
+title: Why lineset
 description: Mark what belongs together instead of saying where to break.
 ---
 
-import WordHug from "wordhug/astro";
+import LineSet from "lineset/astro";
 import Demo from "../../components/Demo.astro";
 import Plain from "../../components/Plain.astro";
 
 export const text = "Mẹo chọn đồ giúp bạn [ăn mặc] đẹp hơn mỗi ngày";
 
-wordhug started with Vietnamese. Many Vietnamese words are compounds of several syllables written with spaces between them, like *ăn mặc* (to dress), *học sinh* (student) or *Hà Nội*. To a browser every syllable is a separate word, so a line can break in the middle of one, even in a nicely balanced heading:
+lineset started with Vietnamese. Many Vietnamese words are compounds of several syllables written with spaces between them, like *ăn mặc* (to dress), *học sinh* (student) or *Hà Nội*. To a browser every syllable is a separate word, so a line can break in the middle of one, even in a nicely balanced heading:
 
 <div class="demo-row">
-  <Demo label="Without wordhug" width={30}>
+  <Demo label="Without lineset" width={30}>
     <p style="text-wrap: balance"><Plain text={text} /></p>
   </Demo>
-  <Demo label="With wordhug" width={30}>
-    <p style="text-wrap: balance"><WordHug text={text} /></p>
+  <Demo label="With lineset" width={30}>
+    <p style="text-wrap: balance"><LineSet text={text} /></p>
   </Demo>
 </div>
 
@@ -30,12 +30,12 @@ Content writers and designers usually know exactly where a line should and shoul
 - **fits only one layout:** a break placed for a wide screen lands in the wrong spot on a phone;
 - **makes copying messy:** copied text picks up stray line breaks.
 
-wordhug flips the approach: instead of saying where to break, you mark what belongs together. The text still wraps naturally at any width, just never inside a group. It works with `text-wrap: balance` too: the browser still balances the lines, treating each group as a single word.
+lineset flips the approach: instead of saying where to break, you mark what belongs together. The text still wraps naturally at any width, just never inside a group. It works with `text-wrap: balance` too: the browser still balances the lines, treating each group as a single word.
 
 ## Not just Vietnamese
 
 The same applies in any language: names, prices, dates and short phrases that read as one unit.
 
-<Demo label="With wordhug" width={16}>
-  <p><WordHug text="Meet [Dr. Jane Doe] at [10:30 am], tickets [only $9]" /></p>
+<Demo label="With lineset" width={16}>
+  <p><LineSet text="Meet [Dr. Jane Doe] at [10:30 am], tickets [only $9]" /></p>
 </Demo>

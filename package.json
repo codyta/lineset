@@ -1,16 +1,16 @@
 {
-  "name": "wordhug",
+  "name": "lineset",
   "version": "0.5.0",
   "description": "Keep [bracketed phrases] together on one line in React, Vue, Solid, Svelte, Astro and markdown by wrapping them in inline-block spans.",
   "license": "MIT",
   "author": "Cody Ta",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/codyta/wordhug.git"
+    "url": "git+https://github.com/codyta/lineset.git"
   },
-  "homepage": "https://github.com/codyta/wordhug#readme",
+  "homepage": "https://github.com/codyta/lineset#readme",
   "bugs": {
-    "url": "https://github.com/codyta/wordhug/issues"
+    "url": "https://github.com/codyta/lineset/issues"
   },
   "type": "module",
   "sideEffects": false,

@@ -1,7 +1,7 @@
 // `.astro` files are typed by Astro's own client types (`astro/client`), which Astro projects include.
-export { default, default as WordHug } from "./WordHug.astro";
+export { default, default as LineSet } from "./LineSet.astro";
 
-export interface WordHugOptions {
+export interface LineSetOptions {
   /** Tag name used to wrap each group. Defaults to `"span"`. */
   as?: string;
   /** Class for each group wrapper. */
@@ -14,9 +14,9 @@ export interface WordHugOptions {
 }
 
 /**
- * Like `<WordHug>`, as a function: returns an HTML string in which every
+ * Like `<LineSet>`, as a function: returns an HTML string in which every
  * `[bracketed phrase]` is wrapped in an element that moves to the next line
- * as one unit. Text is escaped, so `<p set:html={wordhug(text)} />` is safe.
+ * as one unit. Text is escaped, so `<p set:html={lineset(text)} />` is safe.
  * Returns `""` for empty text.
  */
-export declare function wordhug(text: string | null | undefined, options?: WordHugOptions): string;
+export declare function lineset(text: string | null | undefined, options?: LineSetOptions): string;

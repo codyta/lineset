@@ -9,7 +9,7 @@ export const SPLITTABLE = new Set([
   "b", "strong", "i", "em", "u", "s", "del", "ins", "mark", "small", "sub", "sup", "span",
 ]);
 
-/** How to read and rebuild one kind of tree: hast for rehype, parsed markup for `wordhugMarkup`. */
+/** How to read and rebuild one kind of tree: hast for rehype, parsed markup for `linesetMarkup`. */
 export interface TreeOps<N, E extends N> {
   /** The text of a text node, or `undefined` for anything else. */
   text(node: N): string | undefined;
@@ -83,7 +83,7 @@ export function liftCrossingGroups<N, E extends N>(
       for (const { group, element } of blocked) {
         const tag = `<${ops.name(element)}>`;
         warn?.(
-          `wordhug: the group ${JSON.stringify(group)} starts and ends in different elements, and ${tag} ` +
+          `lineset: the group ${JSON.stringify(group)} starts and ends in different elements, and ${tag} ` +
             `can't be split, so its brackets are kept as text. Put both brackets inside ${tag} or both outside it.`,
         );
       }

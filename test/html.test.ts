@@ -1,34 +1,34 @@
 import { describe, expect, it } from "vitest";
-import { renderToHtml, wordhugHtml } from "../src";
+import { renderToHtml, linesetHtml } from "../src";
 
-describe("wordhugHtml", () => {
+describe("linesetHtml", () => {
   it("wraps groups in inline-block spans", () => {
-    expect(wordhugHtml("Hello [big world] today")).toBe(
+    expect(linesetHtml("Hello [big world] today")).toBe(
       'Hello <span style="display: inline-block">big world</span> today',
     );
   });
 
   it("supports a custom tag, class, null style and nesting", () => {
-    expect(wordhugHtml("[a [b]]", { as: "b", class: "nowrap", style: null })).toBe(
+    expect(linesetHtml("[a [b]]", { as: "b", class: "nowrap", style: null })).toBe(
       '<b class="nowrap">a <b class="nowrap">b</b></b>',
     );
   });
 
   it("escapes text and attributes", () => {
-    expect(wordhugHtml(`<i>&</i> [x"y]`, { class: `"><script>` })).toBe(
+    expect(linesetHtml(`<i>&</i> [x"y]`, { class: `"><script>` })).toBe(
       '&lt;i&gt;&amp;&lt;/i&gt; <span class="&quot;&gt;&lt;script&gt;" style="display: inline-block">x&quot;y</span>',
     );
   });
 
   it("rejects tag names that are not plain element names", () => {
-    expect(() => wordhugHtml("[a]", { as: "span onclick=x" })).toThrow(TypeError);
+    expect(() => linesetHtml("[a]", { as: "span onclick=x" })).toThrow(TypeError);
   });
 
   it("returns an empty string for empty input", () => {
-    for (const value of [null, undefined, ""]) expect(wordhugHtml(value)).toBe("");
+    for (const value of [null, undefined, ""]) expect(linesetHtml(value)).toBe("");
   });
 
   it("keeps renderToHtml as a deprecated alias", () => {
-    expect(renderToHtml).toBe(wordhugHtml);
+    expect(renderToHtml).toBe(linesetHtml);
   });
 });

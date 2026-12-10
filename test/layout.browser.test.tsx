@@ -1,8 +1,8 @@
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it } from "vitest";
-import { wordhugHtml, type WordhugHtmlOptions } from "../src";
-import { WordHug } from "../src/react";
+import { linesetHtml, type LinesetHtmlOptions } from "../src";
+import { LineSet } from "../src/react";
 
 // A monospace font makes widths predictable: every character is 1ch wide.
 const FONT = "font: 20px/1.5 monospace; margin: 0;";
@@ -17,9 +17,9 @@ function mount(widthCh: number): HTMLElement {
   return container;
 }
 
-function render(text: string, widthCh: number, options?: WordhugHtmlOptions): HTMLElement {
+function render(text: string, widthCh: number, options?: LinesetHtmlOptions): HTMLElement {
   const el = mount(widthCh);
-  el.innerHTML = wordhugHtml(text, options);
+  el.innerHTML = linesetHtml(text, options);
   return el;
 }
 
@@ -99,7 +99,7 @@ describe("layout in a real browser", () => {
   it("keeps a phrase together through the React component", async () => {
     const el = mount(12);
     const root = createRoot(el);
-    await act(async () => root.render(<WordHug>{"Hello [big world] today"}</WordHug>));
+    await act(async () => root.render(<LineSet>{"Hello [big world] today"}</LineSet>));
     expect(topOf(el, "big")).toBe(topOf(el, "world"));
     expect(topOf(el, "big")).toBeGreaterThan(topOf(el, "Hello"));
     await act(async () => root.unmount());
