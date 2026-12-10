@@ -1,5 +1,21 @@
 # wordhug
 
+## 0.6.0
+
+### Minor Changes
+
+- dba8c55: `lineset/svelte` and `lineset/astro` export a `lineset(text, options)` function like the other framework entry points, returning an escaped HTML string for `{@html}` or `set:html`. `lineset/astro` also exports the component by name as `LineSet`, as well as by default.
+- 2677504: **Breaking:** `linesetMarkup` is no longer exported from `lineset`. Its input isn't escaped, and next to `linesetHtml` it was easy to pick the wrong one. The Astro `LineSet` still reads its children the same way. For plain text, use `linesetHtml`; for markdown, use `lineset/rehype`.
+- 449d242: In markdown (`lineset/rehype`) and Astro children, a group can now start in one formatting element and end in another, as in `**a [b** c]`: bold, italic and similar elements are split at the bracket so the group fits. When a link or another element that can't be split is in the way, the brackets stay as text and a warning is reported (a vfile message from rehype, a console warning in Astro development). Previously such brackets always stayed as text.
+- 2677504: **Breaking:** wordhug is now called lineset. Install `lineset` instead of `wordhug` and update imports: `WordHug` is now `LineSet`, `wordhugHtml` is `linesetHtml`, `wordhugRichText` is `linesetRichText`, `rehypeWordhug` is `rehypeLineset`, the `wordhug()` function in each framework entry point is `lineset()`, and the option and prop types follow the same pattern (`LineSetProps`, `LinesetHtmlOptions` and so on). Subpaths keep their names (`lineset/react`, `lineset/astro`, ...). Error messages now start with `lineset:`, and parsing and output are unchanged.
+- a92c66e: Add `linesetRichText`, which finds groups in one paragraph of rich text stored as JSON, such as ProseMirror, TipTap, Lexical, Contentful or Sanity. A group can cover nodes with different formatting. Most formats need no options; `textField`, `keyField`, `isLink` and `createGroup` adapt it to the rest. Inline code is left alone and links are never cut in two.
+- d784f2b: Solid `LineSet` keeps elements in its children, as React and Vue do: `[only <strong>{price()}</strong> today]` groups the whole phrase with the element inside, instead of failing on anything that isn't a string.
+- bb2eef8: React, Vue and Solid `LineSet` accept a `text` prop as an alternative to children, as Svelte and Astro do. When `text` is given, the children are ignored.
+
+### Patch Changes
+
+- 9a96547: In markdown (`lineset/rehype`) and Astro children, spaces at the edges of an inline element such as `<em>` or `<strong>` are kept, so `Read<em> [the guide] </em>now` no longer runs the words together. Whitespace outside groups is left as written; only a group's own edges are trimmed.
+
 ## 0.5.0
 
 ### Minor Changes
