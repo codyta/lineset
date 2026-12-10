@@ -1,13 +1,13 @@
 /**
  * The Solid component and function.
  *
- * @module wordhug/solid
+ * @module lineset/solid
  */
 import { children, createComponent, type ResolvedElement } from "solid-js";
 import { Dynamic, type JSX, type ValidComponent } from "@solidjs/web";
 import { parseParts, type MixedNode } from "./parse";
 
-export interface WordHugOptions {
+export interface LineSetOptions {
   /** Element or component used to wrap each group. Defaults to `"span"`. */
   as?: ValidComponent;
   /** Class for each group wrapper. */
@@ -19,7 +19,7 @@ export interface WordHugOptions {
   style?: JSX.CSSProperties | string | null;
 }
 
-export interface WordHugProps extends WordHugOptions {
+export interface LineSetProps extends LineSetOptions {
   /**
    * Text to render. `[...]` groups are kept together on one line. Strings and
    * numbers are joined into one text, so `Hello [{name()}]` works. Elements
@@ -38,7 +38,7 @@ const DEFAULT_STYLE: JSX.CSSProperties = { display: "inline-block" };
  * (an inline-block span by default) that moves to the next line as one unit.
  * Re-renders when any prop changes.
  */
-export function WordHug(props: WordHugProps): JSX.Element {
+export function LineSet(props: LineSetProps): JSX.Element {
   // Resolve once, so elements are created once and moved into place rather than rebuilt.
   const resolved = children(() => props.children);
   return (() =>
@@ -50,19 +50,19 @@ export function WordHug(props: WordHugProps): JSX.Element {
 }
 
 /**
- * Like `<WordHug>`, as a function: returns a `JSX.Element` in which every
+ * Like `<LineSet>`, as a function: returns a `JSX.Element` in which every
  * `[bracketed phrase]` is wrapped in an element that moves to the next line
  * as one unit. It reads its arguments once; call it inside JSX
- * (`{wordhug(title())}`) or a memo to re-render when they change.
+ * (`{lineset(title())}`) or a memo to re-render when they change.
  * Returns `null` for empty text.
  */
-export function wordhug(text: string | null | undefined, options?: WordHugOptions): JSX.Element {
+export function lineset(text: string | null | undefined, options?: LineSetOptions): JSX.Element {
   return text ? render([text], options) : null;
 }
 
 function render(
   parts: (string | ResolvedElement)[],
-  { as = "span", class: className, style }: WordHugOptions = {},
+  { as = "span", class: className, style }: LineSetOptions = {},
 ): JSX.Element {
   const groupStyle = style === undefined ? DEFAULT_STYLE : (style ?? undefined);
 

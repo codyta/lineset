@@ -1,5 +1,5 @@
 ---
-title: wordhug
+title: lineset
 description: Keep phrases together on one line. Put square brackets around a phrase and it moves to the next line as one unit.
 template: splash
 hero:
@@ -8,31 +8,31 @@ hero:
     - text: Get started
       link: /getting-started/
       icon: right-arrow
-    - text: Why wordhug
+    - text: Why lineset
       link: /why/
       variant: minimal
 ---
 
 import { Card, CardGrid } from "@astrojs/starlight/components";
-import WordHug from "wordhug/astro";
+import LineSet from "lineset/astro";
 import Demo from "../../components/Demo.astro";
 import Plain from "../../components/Plain.astro";
 
 export const text = "Mẹo chọn đồ giúp bạn [ăn mặc] đẹp hơn mỗi ngày";
 
 <div class="demo-row">
-  <Demo label="Without wordhug" width={22}>
+  <Demo label="Without lineset" width={22}>
     <p><Plain text={text} /></p>
   </Demo>
-  <Demo label="With wordhug" width={22}>
-    <p><WordHug text={text} /></p>
+  <Demo label="With lineset" width={22}>
+    <p><LineSet text={text} /></p>
   </Demo>
 </div>
 
-Drag the corner of either box. Without wordhug, the Vietnamese word *ăn mặc* (to dress) can be split across two lines, leaving *ăn* (to eat) on its own: the heading then reads "tips to help you eat". With brackets around it, *ăn mặc* always stays together.
+Drag the corner of either box. Without lineset, the Vietnamese word *ăn mặc* (to dress) can be split across two lines, leaving *ăn* (to eat) on its own: the heading then reads "tips to help you eat". With brackets around it, *ăn mặc* always stays together.
 
 ```tsx
-<WordHug>{"Mẹo chọn đồ giúp bạn [ăn mặc] đẹp hơn mỗi ngày"}</WordHug>
+<LineSet>{"Mẹo chọn đồ giúp bạn [ăn mặc] đẹp hơn mỗi ngày"}</LineSet>
 // → Mẹo chọn đồ giúp bạn <span style="display: inline-block">ăn mặc</span> đẹp hơn mỗi ngày
 ```
 

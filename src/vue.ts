@@ -1,7 +1,7 @@
 /**
  * The Vue component and function.
  *
- * @module wordhug/vue
+ * @module lineset/vue
  */
 import {
   defineComponent,
@@ -18,7 +18,7 @@ import {
 } from "vue";
 import { parseParts, type MixedNode } from "./parse";
 
-export interface WordHugOptions {
+export interface LineSetOptions {
   /** Element or component used to wrap each group. Defaults to `"span"`. */
   as?: string | Component;
   /** Class for each group wrapper, in any form Vue accepts (string, array or object). */
@@ -38,8 +38,8 @@ const DEFAULT_STYLE: StyleValue = { display: "inline-block" };
  * as one unit. `class` and `style` go on each group wrapper; `style` defaults
  * to `display: inline-block`, and `:style="null"` removes it.
  */
-export const WordHug = defineComponent({
-  name: "WordHug",
+export const LineSet = defineComponent({
+  name: "LineSet",
   inheritAttrs: false,
   props: {
     /** Text to render, as an alternative to the default slot. When given, the slot is ignored. */
@@ -51,28 +51,28 @@ export const WordHug = defineComponent({
     return () =>
       render(props.text != null ? [props.text] : slotParts(slots.default?.()), {
         as: props.as,
-        class: attrs.class as WordHugOptions["class"],
+        class: attrs.class as LineSetOptions["class"],
         style: "style" in attrs ? (attrs.style as StyleValue | null) : undefined,
       });
   },
 });
 
 /**
- * Like `<WordHug>`, as a function: returns a VNode in which every
+ * Like `<LineSet>`, as a function: returns a VNode in which every
  * `[bracketed phrase]` is wrapped in an element that moves to the next line
  * as one unit. Use it in render functions, Vue JSX, or anywhere a VNode is
  * expected. Returns `null` for empty text.
  */
-export function wordhug(
+export function lineset(
   text: string | null | undefined,
-  options?: WordHugOptions,
+  options?: LineSetOptions,
 ): VNode | null {
   return text ? render([text], options) : null;
 }
 
 function render(
   parts: (string | VNode)[],
-  { as = "span", class: className, style = DEFAULT_STYLE }: WordHugOptions = {},
+  { as = "span", class: className, style = DEFAULT_STYLE }: LineSetOptions = {},
 ): VNode | null {
   const groupProps: Record<string, unknown> = {};
   if (className != null) groupProps.class = className;

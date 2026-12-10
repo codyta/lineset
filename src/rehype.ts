@@ -1,12 +1,12 @@
 /**
  * The rehype plugin for markdown.
  *
- * @module wordhug/rehype
+ * @module lineset/rehype
  */
 import { liftCrossingGroups, SPLITTABLE, type TreeOps } from "./overlap";
 import { parseParts, type MixedNode } from "./parse";
 
-export interface RehypeWordhugOptions {
+export interface RehypeLinesetOptions {
   /** Tag name used to wrap each group. Defaults to `"span"`. */
   as?: string;
   /** Class for each group wrapper. */
@@ -63,9 +63,9 @@ const ESCAPED_BRACKET = /\\[[\]]/;
  * and a warning is added to the file. Code, `<pre>`, `<script>`, `<style>` and
  * similar elements are left alone.
  */
-export default function rehypeWordhug(options: RehypeWordhugOptions = {}) {
+export default function rehypeLineset(options: RehypeLinesetOptions = {}) {
   const { as = "span", class: className, style = "display: inline-block" } = options;
-  if (!TAG_NAME.test(as)) throw new TypeError(`wordhug: invalid tag name ${JSON.stringify(as)}`);
+  if (!TAG_NAME.test(as)) throw new TypeError(`lineset: invalid tag name ${JSON.stringify(as)}`);
 
   const properties: Record<string, unknown> = {};
   if (className) properties.className = className.split(/\s+/).filter(Boolean);
@@ -114,7 +114,7 @@ export default function rehypeWordhug(options: RehypeWordhugOptions = {}) {
   };
 }
 
-export { rehypeWordhug };
+export { rehypeLineset };
 
 const HAST: TreeOps<HastNode, HastElement> = {
   text: (node) => (node.type === "text" ? (node as HastText).value : undefined),

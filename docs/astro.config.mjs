@@ -6,21 +6,21 @@ import svelte from "@astrojs/svelte";
 import vue from "@astrojs/vue";
 import { defineConfig } from "astro/config";
 import starlightTypeDoc, { typeDocSidebarGroup } from "starlight-typedoc";
-import rehypeWordhug from "../src/rehype.ts";
+import rehypeLineset from "../src/rehype.ts";
 
-// The docs use wordhug from the local source, so every example shows the code in this branch.
+// The docs use lineset from the local source, so every example shows the code in this branch.
 /** @param {string} file */
 const src = (file) => fileURLToPath(new URL(`../src/${file}`, import.meta.url));
 
 export default defineConfig({
-  // The docs' own prose uses wordhug: [brackets] in markdown become groups.
-  markdown: { rehypePlugins: [rehypeWordhug] },
+  // The docs' own prose uses lineset: [brackets] in markdown become groups.
+  markdown: { rehypePlugins: [rehypeLineset] },
   integrations: [
     starlight({
-      title: "wordhug",
+      title: "lineset",
       description: "Keep phrases together on one line, in any framework.",
-      social: [{ icon: "github", label: "GitHub", href: "https://github.com/codyta/wordhug" }],
-      editLink: { baseUrl: "https://github.com/codyta/wordhug/edit/main/docs/" },
+      social: [{ icon: "github", label: "GitHub", href: "https://github.com/codyta/lineset" }],
+      editLink: { baseUrl: "https://github.com/codyta/lineset/edit/main/docs/" },
       customCss: ["./src/styles/custom.css"],
       plugins: [
         starlightTypeDoc({
@@ -48,14 +48,14 @@ export default defineConfig({
   vite: {
     resolve: {
       alias: [
-        { find: /^wordhug$/, replacement: src("index.ts") },
-        { find: /^wordhug\/react$/, replacement: src("react.tsx") },
-        { find: /^wordhug\/vue$/, replacement: src("vue.ts") },
-        { find: /^wordhug\/solid$/, replacement: src("solid.ts") },
-        { find: /^wordhug\/svelte$/, replacement: src("svelte/index.js") },
-        { find: /^wordhug\/astro$/, replacement: src("astro/WordHug.astro") },
-        { find: /^wordhug\/rehype$/, replacement: src("rehype.ts") },
-        // The Astro component's private import of wordhugMarkup.
+        { find: /^lineset$/, replacement: src("index.ts") },
+        { find: /^lineset\/react$/, replacement: src("react.tsx") },
+        { find: /^lineset\/vue$/, replacement: src("vue.ts") },
+        { find: /^lineset\/solid$/, replacement: src("solid.ts") },
+        { find: /^lineset\/svelte$/, replacement: src("svelte/index.js") },
+        { find: /^lineset\/astro$/, replacement: src("astro/LineSet.astro") },
+        { find: /^lineset\/rehype$/, replacement: src("rehype.ts") },
+        // The Astro component's private import of linesetMarkup.
         { find: /^#markup$/, replacement: src("markup.ts") },
       ],
     },

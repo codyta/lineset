@@ -2,9 +2,9 @@
 // Renders `text`, or the children when there is no `text`, so that every
 // [bracketed phrase] is wrapped in an element (an inline-block span by default)
 // that moves to the next line as one unit.
-import { wordhugHtml } from "wordhug";
+import { linesetHtml } from "lineset";
 // Not exported from the package: `#markup` is a private import (package.json `imports`).
-import { wordhugMarkup } from "#markup";
+import { linesetMarkup } from "#markup";
 
 export interface Props {
   /** Text to render. `[...]` groups are kept together on one line. Without it, the children are rendered. */
@@ -21,12 +21,12 @@ const { text, as, class: className, style } = Astro.props;
 const options = { as, class: className, style };
 
 // Astro hands over children only as rendered HTML, so they are read with
-// `wordhugMarkup`, which finds brackets in the text and leaves the markup alone.
+// `linesetMarkup`, which finds brackets in the text and leaves the markup alone.
 const html =
   text != null
-    ? wordhugHtml(text, options)
+    ? linesetHtml(text, options)
     : Astro.slots.has("default")
-      ? wordhugMarkup(await Astro.slots.render("default"), {
+      ? linesetMarkup(await Astro.slots.render("default"), {
           ...options,
           // A group that can't fit around a link or similar is worth knowing about while writing.
           onWarning: import.meta.env.DEV ? (message) => console.warn(message) : undefined,

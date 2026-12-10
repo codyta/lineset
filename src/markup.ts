@@ -1,8 +1,8 @@
-import { groupTags, type WordhugHtmlOptions } from "./html";
+import { groupTags, type LinesetHtmlOptions } from "./html";
 import { liftCrossingGroups, SPLITTABLE, type TreeOps } from "./overlap";
 import { parseParts, type MixedNode } from "./parse";
 
-export interface WordhugMarkupOptions extends WordhugHtmlOptions {
+export interface LinesetMarkupOptions extends LinesetHtmlOptions {
   /**
    * Called with a message when a group starts in one element and ends in
    * another that can't be split, such as a link, so its brackets stay as text.
@@ -45,7 +45,7 @@ const TAG_START = /<(\/?)([a-zA-Z][a-zA-Z0-9:-]*)/y;
 const ESCAPED_BRACKET = /\\[[\]]/;
 
 /**
- * Like {@link wordhugHtml}, for text that is already HTML, such as rendered
+ * Like {@link linesetHtml}, for text that is already HTML, such as rendered
  * children or HTML from a CMS. Brackets are read in the text only: tags,
  * attributes, comments, entities (so `&#91;` is a literal bracket) and the
  * content of `<code>`, `<pre>`, `<script>`, `<style>` and similar elements are
@@ -57,7 +57,7 @@ const ESCAPED_BRACKET = /\\[[\]]/;
  * element that can't be split is in the way, the brackets stay as text and
  * `onWarning` is called. Text in an element without groups is left exactly as it was.
  */
-export function wordhugMarkup(html: string | null | undefined, options: WordhugMarkupOptions = {}): string {
+export function linesetMarkup(html: string | null | undefined, options: LinesetMarkupOptions = {}): string {
   if (!html) return "";
   const { open, close } = groupTags(options);
 

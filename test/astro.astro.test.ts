@@ -1,13 +1,13 @@
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { describe, expect, it, vi } from "vitest";
-import WordHug from "../src/astro/WordHug.astro";
+import LineSet from "../src/astro/LineSet.astro";
 import Children from "./fixtures/Children.astro";
-import Default, { WordHug as Named, wordhug } from "../src/astro/index.js";
+import Default, { LineSet as Named, lineset } from "../src/astro/index.js";
 
 const render = async (props: Record<string, unknown>, slots?: Record<string, string>) =>
-  (await AstroContainer.create()).renderToString(WordHug, { props, slots });
+  (await AstroContainer.create()).renderToString(LineSet, { props, slots });
 
-describe("Astro WordHug", () => {
+describe("Astro LineSet", () => {
   it("wraps groups in inline-block spans and escapes text", async () => {
     expect(await render({ text: "Fish & [chips <now>]" })).toBe(
       'Fish &amp; <span style="display: inline-block">chips &lt;now&gt;</span>',
@@ -52,14 +52,14 @@ describe("Astro WordHug", () => {
   });
 });
 
-describe("wordhug/astro entry", () => {
-  it("exports the component as default and as WordHug", () => {
-    expect(Default).toBe(WordHug);
-    expect(Named).toBe(WordHug);
+describe("lineset/astro entry", () => {
+  it("exports the component as default and as LineSet", () => {
+    expect(Default).toBe(LineSet);
+    expect(Named).toBe(LineSet);
   });
 
-  it("exports wordhug, which returns an escaped HTML string like the component", async () => {
-    expect(wordhug("Fish & [chips <now>]")).toBe(await render({ text: "Fish & [chips <now>]" }));
-    expect(wordhug(null)).toBe("");
+  it("exports lineset, which returns an escaped HTML string like the component", async () => {
+    expect(lineset("Fish & [chips <now>]")).toBe(await render({ text: "Fish & [chips <now>]" }));
+    expect(lineset(null)).toBe("");
   });
 });

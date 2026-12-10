@@ -1,6 +1,6 @@
 ---
 title: Vue
-description: The WordHug component and wordhug() function for Vue 3.
+description: The LineSet component and lineset() function for Vue 3.
 ---
 
 import VueDemo from "../../../components/vue/VueDemo.vue";
@@ -8,11 +8,11 @@ import Demo from "../../../components/Demo.astro";
 
 ```vue
 <script setup>
-import { WordHug } from "wordhug/vue";
+import { LineSet } from "lineset/vue";
 </script>
 
 <template>
-  <h1><WordHug class="nowrap">Fresh bread [delivered daily] to [your door]</WordHug></h1>
+  <h1><LineSet class="nowrap">Fresh bread [delivered daily] to [your door]</LineSet></h1>
 </template>
 ```
 
@@ -37,22 +37,22 @@ Requires Vue 3.3 or later.
 Plain text and `{{ }}` interpolations in the slot are joined into one text, so interpolations work inside brackets:
 
 ```vue
-<WordHug>Hello [{{ user.name }}], you have [{{ count }} new messages]</WordHug>
+<LineSet>Hello [{{ user.name }}], you have [{{ count }} new messages]</LineSet>
 ```
 
 Elements and components stay where they are, each as one unit a group can contain. Brackets inside an element are not read.
 
 ```vue
-<WordHug>Fresh bread for [only <strong>$3</strong> a loaf]</WordHug>
+<LineSet>Fresh bread for [only <strong>$3</strong> a loaf]</LineSet>
 ```
 
-## `wordhug()`
+## `lineset()`
 
 Returns the same output as a VNode, for render functions, Vue JSX or anything that expects a VNode. Options are `as`, `class` and `style`, as for the component:
 
 ```ts
 import { h } from "vue";
-import { wordhug } from "wordhug/vue";
+import { lineset } from "lineset/vue";
 
-h("h1", [wordhug("Fresh bread [delivered daily]", { class: "nowrap" })]);
+h("h1", [lineset("Fresh bread [delivered daily]", { class: "nowrap" })]);
 ```

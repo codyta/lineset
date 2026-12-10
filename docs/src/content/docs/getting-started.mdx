@@ -1,30 +1,30 @@
 ---
 title: Getting started
-description: Install wordhug and wrap your first phrase.
+description: Install lineset and wrap your first phrase.
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
-import WordHug from "wordhug/astro";
+import LineSet from "lineset/astro";
 import Demo from "../../components/Demo.astro";
 
 ## Install
 
 ```bash
-npm install wordhug
+npm install lineset
 ```
 
-wordhug has no runtime dependencies. Each framework is an optional peer dependency, so install only the one you use.
+lineset has no runtime dependencies. Each framework is an optional peer dependency, so install only the one you use.
 
 | Framework | Import from | Peer dependency | Text goes in |
 | --- | --- | --- | --- |
-| [React](/frameworks/react/) | `wordhug/react` | `react` 18+ | `children` or `text` prop |
-| [Vue](/frameworks/vue/) | `wordhug/vue` | `vue` 3.3+ | default slot or `text` prop |
-| [Solid](/frameworks/solid/) | `wordhug/solid` | `solid-js` and `@solidjs/web` 2+ | `children` or `text` prop |
-| [Svelte](/frameworks/svelte/) | `wordhug/svelte` | `svelte` 5+ | `text` prop |
-| [Astro](/frameworks/astro/) | `wordhug/astro` | – | children or `text` prop |
-| [Markdown](/guides/markdown/) | `wordhug/rehype` | – | markdown text |
-| [None](/guides/html/) | `wordhug` | – | `wordhugHtml(text)` |
-| [Rich text JSON](/guides/rich-text/) | `wordhug` | – | `wordhugRichText(nodes)` |
+| [React](/frameworks/react/) | `lineset/react` | `react` 18+ | `children` or `text` prop |
+| [Vue](/frameworks/vue/) | `lineset/vue` | `vue` 3.3+ | default slot or `text` prop |
+| [Solid](/frameworks/solid/) | `lineset/solid` | `solid-js` and `@solidjs/web` 2+ | `children` or `text` prop |
+| [Svelte](/frameworks/svelte/) | `lineset/svelte` | `svelte` 5+ | `text` prop |
+| [Astro](/frameworks/astro/) | `lineset/astro` | – | children or `text` prop |
+| [Markdown](/guides/markdown/) | `lineset/rehype` | – | markdown text |
+| [None](/guides/html/) | `lineset` | – | `linesetHtml(text)` |
+| [Rich text JSON](/guides/rich-text/) | `lineset` | – | `linesetRichText(nodes)` |
 
 ## Wrap a phrase
 
@@ -33,56 +33,56 @@ Put square brackets around the words that should stay on one line:
 <Tabs syncKey="framework">
   <TabItem label="React">
     ```tsx
-    import { WordHug } from "wordhug/react";
+    import { LineSet } from "lineset/react";
 
     <h1>
-      <WordHug>{"Fresh bread [delivered daily] to [your door]"}</WordHug>
+      <LineSet>{"Fresh bread [delivered daily] to [your door]"}</LineSet>
     </h1>;
     ```
   </TabItem>
   <TabItem label="Vue">
     ```vue
     <script setup>
-    import { WordHug } from "wordhug/vue";
+    import { LineSet } from "lineset/vue";
     </script>
 
     <template>
-      <h1><WordHug>Fresh bread [delivered daily] to [your door]</WordHug></h1>
+      <h1><LineSet>Fresh bread [delivered daily] to [your door]</LineSet></h1>
     </template>
     ```
   </TabItem>
   <TabItem label="Solid">
     ```tsx
-    import { WordHug } from "wordhug/solid";
+    import { LineSet } from "lineset/solid";
 
     <h1>
-      <WordHug>{"Fresh bread [delivered daily] to [your door]"}</WordHug>
+      <LineSet>{"Fresh bread [delivered daily] to [your door]"}</LineSet>
     </h1>;
     ```
   </TabItem>
   <TabItem label="Svelte">
     ```svelte
     <script>
-      import { WordHug } from "wordhug/svelte";
+      import { LineSet } from "lineset/svelte";
     </script>
 
-    <h1><WordHug text="Fresh bread [delivered daily] to [your door]" /></h1>
+    <h1><LineSet text="Fresh bread [delivered daily] to [your door]" /></h1>
     ```
   </TabItem>
   <TabItem label="Astro">
     ```astro
     ---
-    import WordHug from "wordhug/astro";
+    import LineSet from "lineset/astro";
     ---
 
-    <h1><WordHug text="Fresh bread [delivered daily] to [your door]" /></h1>
+    <h1><LineSet text="Fresh bread [delivered daily] to [your door]" /></h1>
     ```
   </TabItem>
   <TabItem label="HTML">
     ```ts
-    import { wordhugHtml } from "wordhug";
+    import { linesetHtml } from "lineset";
 
-    element.innerHTML = wordhugHtml("Fresh bread [delivered daily] to [your door]");
+    element.innerHTML = linesetHtml("Fresh bread [delivered daily] to [your door]");
     ```
   </TabItem>
 </Tabs>
@@ -94,7 +94,7 @@ Fresh bread <span style="display: inline-block">delivered daily</span> to <span 
 ```
 
 <Demo label="Result" width={18}>
-  <p><WordHug text="Fresh bread [delivered daily] to [your door]" /></p>
+  <p><LineSet text="Fresh bread [delivered daily] to [your door]" /></p>
 </Demo>
 
 No stylesheet is needed: the inline style is enough. To use a class instead, see [Styling](/styling/).
@@ -102,6 +102,6 @@ No stylesheet is needed: the inline style is enough. To use a class instead, see
 ## Next steps
 
 - [Parsing rules](/parsing-rules/): nesting, unmatched brackets and how to write a literal bracket.
-- Your framework's page, for every prop and the `wordhug()` function.
+- Your framework's page, for every prop and the `lineset()` function.
 - [Markdown](/guides/markdown/), if your text comes from markdown or MDX.
 - [Rich text JSON](/guides/rich-text/), if it comes from a rich text editor or CMS, such as ProseMirror, TipTap, Lexical, Contentful or Sanity.

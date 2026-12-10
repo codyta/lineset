@@ -1,18 +1,18 @@
 ---
 title: React
-description: The WordHug component and wordhug() function for React.
+description: The LineSet component and lineset() function for React.
 ---
 
 import ReactDemo from "../../../components/react/ReactDemo.tsx";
 import Demo from "../../../components/Demo.astro";
 
 ```tsx
-import { WordHug } from "wordhug/react";
+import { LineSet } from "lineset/react";
 
 export function Hero() {
   return (
     <h1>
-      <WordHug>{"Fresh bread [delivered daily] to [your door]"}</WordHug>
+      <LineSet>{"Fresh bread [delivered daily] to [your door]"}</LineSet>
     </h1>
   );
 }
@@ -22,7 +22,7 @@ export function Hero() {
   <p><ReactDemo text="Fresh bread [delivered daily] to [your door]" /></p>
 </Demo>
 
-`WordHug` has no hooks and no `"use client"` directive, so it renders in React Server Components as well as on the client. Requires React 18 or later.
+`LineSet` has no hooks and no `"use client"` directive, so it renders in React Server Components as well as on the client. Requires React 18 or later.
 
 ## Props
 
@@ -39,26 +39,26 @@ export function Hero() {
 Strings and numbers in the children are joined into one text, including inside arrays and fragments, so JSX expressions work inside brackets:
 
 ```tsx
-<WordHug>Hello [{user.name}], you have [{count} new messages]</WordHug>
+<LineSet>Hello [{user.name}], you have [{count} new messages]</LineSet>
 ```
 
 Elements stay where they are, and a group can contain them: each element is one unit that is never split. Brackets inside an element are not read, so a group can't start in one element and end in another.
 
 ```tsx
-<WordHug>Fresh bread for [only <strong>$3</strong> a loaf]</WordHug>
+<LineSet>Fresh bread for [only <strong>$3</strong> a loaf]</LineSet>
 ```
 
 Write JSX text directly, or put it in a string expression. In a string, a literal bracket needs two backslashes: `{"Quote \\[sic\\]"}`. See [Parsing rules](/parsing-rules/).
 
-## `wordhug()`
+## `lineset()`
 
 The same thing as a function that returns a React node, for places where a component is awkward, such as props that take a node or text built in a loop. It takes the same input as `children` and the same options as the props.
 
 ```tsx
-import { wordhug } from "wordhug/react";
+import { lineset } from "lineset/react";
 
-<Button label={wordhug("Save [all changes]")} />;
-wordhug("Pay [only $9.99]", { className: "nowrap", style: null });
+<Button label={lineset("Save [all changes]")} />;
+lineset("Pay [only $9.99]", { className: "nowrap", style: null });
 ```
 
 ## Upgrading from 0.1
@@ -66,8 +66,8 @@ wordhug("Pay [only $9.99]", { className: "nowrap", style: null });
 The React component moved to its own subpath:
 
 ```diff
-- import { WordHug } from "wordhug";
-+ import { WordHug } from "wordhug/react";
+- import { LineSet } from "lineset";
++ import { LineSet } from "lineset/react";
 ```
 
-`parseBrackets` is still imported from `wordhug`.
+`parseBrackets` is still imported from `lineset`.

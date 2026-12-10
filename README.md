@@ -1,17 +1,19 @@
-# wordhug
+# lineset
 
 Keep phrases together on one line. Put square brackets around a phrase and it is wrapped in an inline-block element, so it moves to the next line as one unit instead of breaking in the middle. Works with React, Vue, Solid, Svelte and Astro, in markdown, or as a plain HTML string.
 
 ```tsx
-<WordHug>{"Hello [big world] today"}</WordHug>
+<LineSet>{"Hello [big world] today"}</LineSet>
 // → Hello <span style="display: inline-block">big world</span> today
 ```
 
 Useful for headings and short copy where a line break would split a name, a price, or a phrase that should read as one unit.
 
+> **Renamed from wordhug.** Replace `wordhug` with `lineset` in your dependencies and imports, `WordHug` with `LineSet`, and the `wordhug…` functions with `lineset…` (`rehypeWordhug` is now `rehypeLineset`). Nothing else changed.
+
 ## Why
 
-wordhug started with Vietnamese. Many Vietnamese words are compounds of several syllables written with spaces between them, like *ăn mặc* (to dress), *học sinh* (student) or *Hà Nội*. To a browser every syllable is a separate word, so a line can break in the middle of one, even in a nicely balanced heading:
+lineset started with Vietnamese. Many Vietnamese words are compounds of several syllables written with spaces between them, like *ăn mặc* (to dress), *học sinh* (student) or *Hà Nội*. To a browser every syllable is a separate word, so a line can break in the middle of one, even in a nicely balanced heading:
 
 ```
 Mẹo chọn đồ giúp bạn ăn
@@ -26,10 +28,10 @@ Content writers and designers usually know exactly where a line should and shoul
 - **fits only one layout:** a break placed for a wide screen lands in the wrong spot on a phone;
 - **makes copying messy:** copied text picks up stray line breaks.
 
-wordhug flips the approach: instead of saying where to break, you mark what belongs together. The text still wraps naturally at any width, just never inside a group:
+lineset flips the approach: instead of saying where to break, you mark what belongs together. The text still wraps naturally at any width, just never inside a group:
 
 ```tsx
-<WordHug>{"Mẹo chọn đồ giúp bạn [ăn mặc] đẹp hơn mỗi ngày"}</WordHug>
+<LineSet>{"Mẹo chọn đồ giúp bạn [ăn mặc] đẹp hơn mỗi ngày"}</LineSet>
 ```
 
 ```
@@ -44,50 +46,50 @@ The same applies in any language: names, prices, dates and short phrases that re
 ## Install
 
 ```bash
-npm install wordhug
+npm install lineset
 ```
 
 Each framework is an optional peer dependency; install only the one you use.
 
 | Framework | Import from      | Peer dependency               | Text goes in   |
 | --------- | ---------------- | ----------------------------- | -------------- |
-| React     | `wordhug/react`  | `react` 18+                   | `children` or `text` prop |
-| Vue       | `wordhug/vue`    | `vue` 3.3+                    | default slot or `text` prop |
-| Solid     | `wordhug/solid`  | `solid-js` and `@solidjs/web` 2+ | `children` or `text` prop |
-| Svelte    | `wordhug/svelte` | `svelte` 5+                   | `text` prop    |
-| Astro     | `wordhug/astro`  | –                             | children or `text` prop |
-| None      | `wordhug`        | –                             | `wordhugHtml` |
-| Rich text JSON | `wordhug`   | –                             | `wordhugRichText` |
-| Markdown  | `wordhug/rehype` | –                             | markdown text |
+| React     | `lineset/react`  | `react` 18+                   | `children` or `text` prop |
+| Vue       | `lineset/vue`    | `vue` 3.3+                    | default slot or `text` prop |
+| Solid     | `lineset/solid`  | `solid-js` and `@solidjs/web` 2+ | `children` or `text` prop |
+| Svelte    | `lineset/svelte` | `svelte` 5+                   | `text` prop    |
+| Astro     | `lineset/astro`  | –                             | children or `text` prop |
+| None      | `lineset`        | –                             | `linesetHtml` |
+| Rich text JSON | `lineset`   | –                             | `linesetRichText` |
+| Markdown  | `lineset/rehype` | –                             | markdown text |
 
 ### Upgrading from 0.1
 
 The React component moved to its own subpath. Change the import:
 
 ```diff
-- import { WordHug } from "wordhug";
-+ import { WordHug } from "wordhug/react";
+- import { LineSet } from "lineset";
++ import { LineSet } from "lineset/react";
 ```
 
-`parseBrackets` is still imported from `wordhug`.
+`parseBrackets` is still imported from `lineset`.
 
 ## Usage
 
 ### React
 
 ```tsx
-import { WordHug } from "wordhug/react";
+import { LineSet } from "lineset/react";
 
 export function Hero() {
   return (
     <h1>
-      <WordHug>{"Fresh bread [delivered daily] to [your door]"}</WordHug>
+      <LineSet>{"Fresh bread [delivered daily] to [your door]"}</LineSet>
     </h1>
   );
 }
 ```
 
-`WordHug` has no hooks and no `"use client"` directive, so it renders in React Server Components as well as on the client.
+`LineSet` has no hooks and no `"use client"` directive, so it renders in React Server Components as well as on the client.
 
 | Prop        | Type                          | Default                       | Description                          |
 | ----------- | ----------------------------- | ----------------------------- | ------------------------------------ |
@@ -100,51 +102,51 @@ export function Hero() {
 Strings and numbers in the children are joined into one text, including inside arrays and fragments, so JSX expressions work inside brackets. Elements stay where they are, and a group can contain them: each element is one unit that is never split. Brackets inside an element are not read, so a group can't start in one element and end in another.
 
 ```tsx
-<WordHug>Hello [{user.name}], you have [{count} new messages]</WordHug>
-<WordHug>Fresh bread for [only <strong>$3</strong> a loaf]</WordHug>
+<LineSet>Hello [{user.name}], you have [{count} new messages]</LineSet>
+<LineSet>Fresh bread for [only <strong>$3</strong> a loaf]</LineSet>
 ```
 
-#### `wordhug()`
+#### `lineset()`
 
 The same thing as a function that returns a React node, for places where a component is awkward, such as props that take a node or text built in a loop. It takes the same input as `children` and the same options as the props.
 
 ```tsx
-import { wordhug } from "wordhug/react";
+import { lineset } from "lineset/react";
 
-<Button label={wordhug("Save [all changes]")} />;
-wordhug("Pay [only $9.99]", { className: "nowrap", style: null });
+<Button label={lineset("Save [all changes]")} />;
+lineset("Pay [only $9.99]", { className: "nowrap", style: null });
 ```
 
 ### Vue
 
 ```vue
 <script setup>
-import { WordHug } from "wordhug/vue";
+import { LineSet } from "lineset/vue";
 </script>
 
 <template>
-  <h1><WordHug class="nowrap">Fresh bread [delivered daily] to [your door]</WordHug></h1>
+  <h1><LineSet class="nowrap">Fresh bread [delivered daily] to [your door]</LineSet></h1>
 </template>
 ```
 
 The text comes from the default slot, or from the `text` prop, which wins when given: plain text and `{{ }}` interpolations are joined into one text, and elements and components stay where they are, each as one unit a group can contain. Brackets inside an element are not read. `class` and `style` go on each group wrapper, not on a root element. `style` defaults to `display: inline-block`; `:style="null"` removes it. `as` takes a tag name or a component and defaults to `"span"`.
 
-`wordhug(text, options)` returns the same output as a VNode, for render functions, Vue JSX or anything that expects a VNode. Options are `as`, `class` and `style`, as for the component:
+`lineset(text, options)` returns the same output as a VNode, for render functions, Vue JSX or anything that expects a VNode. Options are `as`, `class` and `style`, as for the component:
 
 ```ts
 import { h } from "vue";
-import { wordhug } from "wordhug/vue";
+import { lineset } from "lineset/vue";
 
-h("h1", [wordhug("Fresh bread [delivered daily]", { class: "nowrap" })]);
+h("h1", [lineset("Fresh bread [delivered daily]", { class: "nowrap" })]);
 ```
 
 ### Solid
 
 ```tsx
-import { WordHug } from "wordhug/solid";
+import { LineSet } from "lineset/solid";
 
 <h1>
-  <WordHug class="nowrap">{"Fresh bread [delivered daily] to [your door]"}</WordHug>
+  <LineSet class="nowrap">{"Fresh bread [delivered daily] to [your door]"}</LineSet>
 </h1>;
 ```
 
@@ -153,63 +155,63 @@ Props: `children` or `text` (`text` wins when given), `as` (tag or component, de
 Strings and numbers in the children are joined into one text, so `Hello [{name()}]` works. Elements stay where they are, and a group can contain them: each element is one unit that is never split, and brackets inside it are not read.
 
 ```tsx
-<WordHug>Fresh bread for [only <strong>{price()}</strong> a loaf]</WordHug>
+<LineSet>Fresh bread for [only <strong>{price()}</strong> a loaf]</LineSet>
 ```
 
-`wordhug(text, options)` returns the same output as a `JSX.Element`, for props that take an element or text built in a loop. It reads its arguments once, so call it inside JSX (`{wordhug(title())}`) or a memo to keep it reactive:
+`lineset(text, options)` returns the same output as a `JSX.Element`, for props that take an element or text built in a loop. It reads its arguments once, so call it inside JSX (`{lineset(title())}`) or a memo to keep it reactive:
 
 ```tsx
-import { wordhug } from "wordhug/solid";
+import { lineset } from "lineset/solid";
 
-<Button label={wordhug("Save [all changes]", { class: "nowrap" })} />;
+<Button label={lineset("Save [all changes]", { class: "nowrap" })} />;
 ```
 
 ### Svelte
 
 ```svelte
 <script>
-  import { WordHug } from "wordhug/svelte";
+  import { LineSet } from "lineset/svelte";
 </script>
 
-<h1><WordHug text="Fresh bread [delivered daily] to [your door]" /></h1>
+<h1><LineSet text="Fresh bread [delivered daily] to [your door]" /></h1>
 ```
 
 Props: `text` (string), `as` (tag name, default `"span"`), `class`, and `style` (string, default `"display: inline-block"`, `null` removes it). Requires Svelte 5; the component ships as source and is compiled by your build.
 
-`wordhug(text, options)` returns the same output as an HTML string, with the text escaped, for `{@html}`. Options are `as`, `class` and `style`, as for the component:
+`lineset(text, options)` returns the same output as an HTML string, with the text escaped, for `{@html}`. Options are `as`, `class` and `style`, as for the component:
 
 ```svelte
 <script>
-  import { wordhug } from "wordhug/svelte";
+  import { lineset } from "lineset/svelte";
 </script>
 
-<h1>{@html wordhug("Fresh bread [delivered daily]", { class: "nowrap" })}</h1>
+<h1>{@html lineset("Fresh bread [delivered daily]", { class: "nowrap" })}</h1>
 ```
 
 ### Astro
 
 ```astro
 ---
-import { WordHug, wordhug } from "wordhug/astro"; // or: import WordHug from "wordhug/astro"
+import { LineSet, lineset } from "lineset/astro"; // or: import LineSet from "lineset/astro"
 ---
 
-<h1><WordHug>Fresh bread [delivered daily] to [your door]</WordHug></h1>
-<h2><WordHug text={title} /></h2>
-<p set:html={wordhug("Fresh bread [delivered daily]", { class: "nowrap" })} />
+<h1><LineSet>Fresh bread [delivered daily] to [your door]</LineSet></h1>
+<h2><LineSet text={title} /></h2>
+<p set:html={lineset("Fresh bread [delivered daily]", { class: "nowrap" })} />
 ```
 
 The text comes from the children, or from the `text` prop, which wins when both are given. Other props are the same as Svelte: `as`, `class`, `style`. Renders static HTML with no client JavaScript.
 
 Astro hands children to a component as rendered HTML, so the component reads brackets in that HTML's text only: elements and `{expressions}` stay where they are, and a group can contain them, as in `[only <strong>{price}</strong>]`. A group can also start in one formatting element and end in another, as in `[only <strong>$9] today</strong>`: the element is split at the bracket (see [Parsing rules](#parsing-rules)). Code, `<pre>` and hydrated islands are left alone.
 
-`wordhug(text, options)` returns the same output as an HTML string, with the text escaped, for `set:html`. It takes plain text only, like the `text` prop. Options are `as`, `class` and `style`.
+`lineset(text, options)` returns the same output as an HTML string, with the text escaped, for `set:html`. It takes plain text only, like the `text` prop. Options are `as`, `class` and `style`.
 
-### Plain HTML: `wordhugHtml`
+### Plain HTML: `linesetHtml`
 
 ```ts
-import { wordhugHtml } from "wordhug";
+import { linesetHtml } from "lineset";
 
-wordhugHtml("Fish & [chips]", { class: "nowrap" });
+linesetHtml("Fish & [chips]", { class: "nowrap" });
 // → 'Fish &amp; <span class="nowrap" style="display: inline-block">chips</span>'
 ```
 
@@ -217,7 +219,7 @@ Options are `as` (tag name), `class` and `style`, as for Svelte. Text and attrib
 
 This was called `renderToHtml` before 0.3. The old name still works but is deprecated and will be removed in a future release.
 
-### Rich text JSON: `wordhugRichText`
+### Rich text JSON: `linesetRichText`
 
 For rich text stored as JSON, such as ProseMirror, TipTap, Storyblok, Lexical, Payload, Strapi, Contentful or Sanity. These store a paragraph as a list of nodes, one for each change in formatting, plus nodes that aren't text, such as links or mentions:
 
@@ -228,7 +230,7 @@ For rich text stored as JSON, such as ProseMirror, TipTap, Storyblok, Lexical, P
 " hơn"                    none
 ```
 
-`wordhugRichText` reads the text of all those nodes as one sentence, finds the groups, cuts the nodes at the brackets and puts each group's nodes in a group node. Every piece keeps its own formatting:
+`linesetRichText` reads the text of all those nodes as one sentence, finds the groups, cuts the nodes at the brackets and puts each group's nodes in a group node. Every piece keeps its own formatting:
 
 ```
 "Mẹo chọn đồ giúp bạn "   none
@@ -241,17 +243,17 @@ group
 It works on one paragraph at a time. For most formats there's nothing to configure:
 
 ```ts
-import { wordhugRichText } from "wordhug";
+import { linesetRichText } from "lineset";
 
-wordhugRichText(paragraph.content); // ProseMirror, TipTap, Storyblok, Lexical, Payload, Strapi
-wordhugRichText(paragraph.content, { textField: "value" }); // Contentful, DatoCMS
-wordhugRichText(block.children, { keyField: "_key" }); // Sanity
+linesetRichText(paragraph.content); // ProseMirror, TipTap, Storyblok, Lexical, Payload, Strapi
+linesetRichText(paragraph.content, { textField: "value" }); // Contentful, DatoCMS
+linesetRichText(block.children, { keyField: "_key" }); // Sanity
 ```
 
 | Option | Default | What it's for |
 | --- | --- | --- |
 | `textField` | `"text"` | The field a text node keeps its text in. |
-| `keyField` | none | A field to keep unique, such as Sanity's `_key`. Cut pieces get `abc`, `abc-1`, `abc-2`, and groups get `wordhug-0`, `wordhug-1`. |
+| `keyField` | none | A field to keep unique, such as Sanity's `_key`. Cut pieces get `abc`, `abc-1`, `abc-2`, and groups get `lineset-0`, `lineset-1`. |
 | `isText(node)` | has a string in `textField` and isn't inline code | Which nodes are text. Other nodes, such as link nodes, mentions, images and inline code, are kept whole: a group can contain them, and brackets inside them are not read. Inline code is recognised by a `code` mark, `code: true` or Lexical's code format. |
 | `isLink(node)` | none | For formats that store links as marks (Sanity, Storyblok, TipTap): which text nodes are part of a link. A group that would cut a link in two keeps its brackets as text instead. |
 | `onWarning(message)` | none | Called when brackets are kept as text because of a link. |
@@ -268,14 +270,14 @@ Call it for each paragraph, heading or list item in your own loop, since every f
 // ProseMirror and TipTap JSON, including lists and quotes
 const hug = (node) =>
   node.content?.some((child) => child.type === "text")
-    ? { ...node, content: wordhugRichText(node.content) }
+    ? { ...node, content: linesetRichText(node.content) }
     : node.content
       ? { ...node, content: node.content.map(hug) }
       : node;
 
 // Sanity: every block of a Portable Text field
 const blocks = body.map((block) =>
-  block._type === "block" ? { ...block, children: wordhugRichText(block.children, { keyField: "_key" }) } : block,
+  block._type === "block" ? { ...block, children: linesetRichText(block.children, { keyField: "_key" }) } : block,
 );
 ```
 
@@ -285,13 +287,13 @@ Render a group as an inline-block element, the same way your renderer draws bold
 
 ```tsx
 // Sanity, with @portabletext/react
-const children = wordhugRichText(block.children, {
+const children = linesetRichText(block.children, {
   keyField: "_key",
-  createGroup: (children) => ({ _type: "wordhug", children }),
+  createGroup: (children) => ({ _type: "lineset", children }),
 });
 const components = {
   types: {
-    wordhug: ({ value }) => (
+    lineset: ({ value }) => (
       <span style={{ display: "inline-block" }}>
         <PortableText value={{ _type: "block", _key: value._key, style: "normal", markDefs: block.markDefs, children: value.children }} />
       </span>
@@ -300,21 +302,21 @@ const components = {
 };
 
 // Contentful, with @contentful/rich-text-react-renderer: a group is an inline node
-const content = wordhugRichText(paragraph.content, {
+const content = linesetRichText(paragraph.content, {
   textField: "value",
-  createGroup: (content) => ({ nodeType: "wordhug", data: {}, content }),
+  createGroup: (content) => ({ nodeType: "lineset", data: {}, content }),
 });
-// renderNode: { wordhug: (node, children) => <span style={{ display: "inline-block" }}>{children}</span> }
+// renderNode: { lineset: (node, children) => <span style={{ display: "inline-block" }}>{children}</span> }
 
 // TipTap or ProseMirror: their schemas reject unknown nodes, so mark each group's text instead
-const content = wordhugRichText(paragraph.content, {
+const content = linesetRichText(paragraph.content, {
   createGroup: (children, { key }) =>
-    children.map((node) => ({ ...node, marks: [...(node.marks ?? []), { type: "wordhug", attrs: { id: key } }] })),
+    children.map((node) => ({ ...node, marks: [...(node.marks ?? []), { type: "lineset", attrs: { id: key } }] })),
 });
-// and add a "wordhug" mark to the schema that renders <span style="display: inline-block">
+// and add a "lineset" mark to the schema that renders <span style="display: inline-block">
 ```
 
-### Markdown: `wordhug/rehype`
+### Markdown: `lineset/rehype`
 
 A [rehype](https://github.com/rehypejs/rehype) plugin, for markdown and anything else that goes through unified, such as Astro's markdown, MDX and many CMS pipelines. Writers put brackets in their markdown and groups come out in the HTML.
 
@@ -323,13 +325,13 @@ import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import rehypeStringify from "rehype-stringify";
-import rehypeWordhug from "wordhug/rehype";
+import rehypeLineset from "lineset/rehype";
 
 const html = String(
   await unified()
     .use(remarkParse)
     .use(remarkRehype)
-    .use(rehypeWordhug, { class: "nowrap" })
+    .use(rehypeLineset, { class: "nowrap" })
     .use(rehypeStringify)
     .process("Fresh bread [delivered daily] to [your door]"),
 );
@@ -338,14 +340,14 @@ const html = String(
 In Astro, add it to `markdown.rehypePlugins` in `astro.config.mjs`:
 
 ```js
-import rehypeWordhug from "wordhug/rehype";
+import rehypeLineset from "lineset/rehype";
 
-export default { markdown: { rehypePlugins: [rehypeWordhug] } };
+export default { markdown: { rehypePlugins: [rehypeLineset] } };
 ```
 
 Astro 7's default markdown processor doesn't run rehype plugins, so also install `@astrojs/markdown-remark`.
 
-Options are `as` (tag name), `class` and `style`, as for `wordhugHtml`.
+Options are `as` (tag name), `class` and `style`, as for `linesetHtml`.
 
 The plugin runs after markdown is parsed, so links (`[text](url)`), references with a definition, footnotes and task list boxes are already handled; only brackets left in the text become groups. A group can contain inline formatting such as `**bold**` or `*italic*`, and can start in one and end in another, as in `**a [b** c]`: the formatting is split at the bracket. A link can't be split, so a group that would cut one keeps its brackets as text and a warning is added to the file. Code spans, code blocks and `<pre>`, `<script>` and `<style>` are left alone, and text without groups is left exactly as it was.
 
@@ -361,20 +363,20 @@ An inline-block group moves to the next line as a whole. If a group is wider tha
 
 - `[...]` marks a group. Groups can nest: `[a [b c] d]`.
 - A bracket without a partner is kept as literal text: `a ] b` and `a [ b` render unchanged.
-- Runs of whitespace collapse to a single space, and whitespace at the start and end of the text and of each group is removed. In markdown (`wordhug/rehype`), Astro children and rich text, where the text already sits in HTML or nodes, only a group's edges are trimmed and other whitespace is kept as written, so a space at the edge of `<em>` or `**…**` still separates it from the next word.
+- Runs of whitespace collapse to a single space, and whitespace at the start and end of the text and of each group is removed. In markdown (`lineset/rehype`), Astro children and rich text, where the text already sits in HTML or nodes, only a group's edges are trimmed and other whitespace is kept as written, so a space at the edge of `<em>` or `**…**` still separates it from the next word.
 - Text touching a bracket stays attached: `(see [page 3])` renders `(see <span>page 3</span>)`.
 - Empty groups (`[]`) are dropped.
-- In markdown (`wordhug/rehype`) and Astro children, a group can start in one formatting element and end in another, as in `**a [b** c]`: `<strong>`, `<em>`, `<b>`, `<i>`, `<u>`, `<s>`, `<del>`, `<ins>`, `<mark>`, `<small>`, `<sub>`, `<sup>` and `<span>` are split at the bracket, so the group fits and the text keeps its formatting. A link, an element with an `id` or any other element can't be split: then the brackets stay as text, with a warning (a vfile message from rehype, the console in Astro development). In React, Vue and Solid children an element is one unit, so a group has to contain the whole element.
+- In markdown (`lineset/rehype`) and Astro children, a group can start in one formatting element and end in another, as in `**a [b** c]`: `<strong>`, `<em>`, `<b>`, `<i>`, `<u>`, `<s>`, `<del>`, `<ins>`, `<mark>`, `<small>`, `<sub>`, `<sup>` and `<span>` are split at the bracket, so the group fits and the text keeps its formatting. A link, an element with an `id` or any other element can't be split: then the brackets stay as text, with a warning (a vfile message from rehype, the console in Astro development). In React, Vue and Solid children an element is one unit, so a group has to contain the whole element.
 - To show a literal bracket, put a backslash before it: `\[sic\]` renders `[sic]` and never forms a group. A backslash before any other character is kept as is.
 
-In JSX text, Vue and Svelte templates and Astro attributes a backslash is literal, so `<WordHug>Quote \[sic\]</WordHug>` and `text="Quote \[sic\]"` work as written. Inside a JavaScript string the backslash itself needs escaping: `{"Quote \\[sic\\]"}`.
+In JSX text, Vue and Svelte templates and Astro attributes a backslash is literal, so `<LineSet>Quote \[sic\]</LineSet>` and `text="Quote \[sic\]"` work as written. Inside a JavaScript string the backslash itself needs escaping: `{"Quote \\[sic\\]"}`.
 
 ### `parseBrackets`
 
 The parser is exported from the package root, which imports no framework, so you can render the tree any way you like.
 
 ```ts
-import { parseBrackets } from "wordhug";
+import { parseBrackets } from "lineset";
 
 parseBrackets("Hello [big world] today");
 // [
@@ -384,7 +386,7 @@ parseBrackets("Hello [big world] today");
 // ]
 ```
 
-Types `Node`, `TextNode`, `GroupNode`, `WordhugHtmlOptions`, `WordhugRichTextOptions`, `WordhugRichTextGroupOption` and `WordhugRichTextGroup` are exported from `wordhug`, and `RehypeWordhugOptions` from `wordhug/rehype`; `WordHugProps` is exported from `wordhug/react`, `wordhug/solid` and `wordhug/svelte`, and `WordHugOptions` from every framework entry point.
+Types `Node`, `TextNode`, `GroupNode`, `LinesetHtmlOptions`, `LinesetRichTextOptions`, `LinesetRichTextGroupOption` and `LinesetRichTextGroup` are exported from `lineset`, and `RehypeLinesetOptions` from `lineset/rehype`; `LineSetProps` is exported from `lineset/react`, `lineset/solid` and `lineset/svelte`, and `LineSetOptions` from every framework entry point.
 
 ## Development
 
@@ -409,7 +411,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-To time `wordhugRichText` on large inputs, build first:
+To time `linesetRichText` on large inputs, build first:
 
 ```bash
 npm run build

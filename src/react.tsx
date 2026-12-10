@@ -1,7 +1,7 @@
 /**
  * The React component and function.
  *
- * @module wordhug/react
+ * @module lineset/react
  */
 import {
   Fragment,
@@ -13,7 +13,7 @@ import {
 } from "react";
 import { parseParts, type MixedNode } from "./parse";
 
-export interface WordHugOptions {
+export interface LineSetOptions {
   /** Element used to wrap each group. Defaults to `"span"`. */
   as?: ElementType;
   /** Class name for each group wrapper. */
@@ -26,7 +26,7 @@ export interface WordHugOptions {
   style?: CSSProperties | null;
 }
 
-export interface WordHugProps extends WordHugOptions {
+export interface LineSetProps extends LineSetOptions {
   /** Text to render, as an alternative to children. When given, children are ignored. */
   text?: string | null;
   /**
@@ -45,18 +45,18 @@ const DEFAULT_STYLE: CSSProperties = { display: "inline-block" };
  * (an inline-block span by default) that moves to the next line as one unit.
  * Has no hooks or client-only code, so it works in React Server Components.
  */
-export function WordHug({ text, children, ...options }: WordHugProps): ReactNode {
-  return wordhug(text ?? children, options);
+export function LineSet({ text, children, ...options }: LineSetProps): ReactNode {
+  return lineset(text ?? children, options);
 }
 
 /**
- * Like `<WordHug>`, as a function: returns a React node in which every
+ * Like `<LineSet>`, as a function: returns a React node in which every
  * `[bracketed phrase]` is wrapped in an element that moves to the next line
- * as one unit. Accepts the same input as `WordHug`'s children.
+ * as one unit. Accepts the same input as `LineSet`'s children.
  */
-export function wordhug(
+export function lineset(
   input: ReactNode,
-  { as: Tag = "span", className, style = DEFAULT_STYLE }: WordHugOptions = {},
+  { as: Tag = "span", className, style = DEFAULT_STYLE }: LineSetOptions = {},
 ): ReactNode {
   const parts = childrenParts(input);
   if (parts.length === 0) return null;

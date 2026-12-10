@@ -3,19 +3,19 @@ title: Styling
 description: Style groups with a class, change the wrapper element, and use text-wrap balance.
 ---
 
-import WordHug from "wordhug/astro";
+import LineSet from "lineset/astro";
 import Demo from "../../components/Demo.astro";
 
 ## Without a stylesheet
 
-Groups work without any CSS: each wrapper gets `style="display: inline-block"`. That's all wordhug needs.
+Groups work without any CSS: each wrapper gets `style="display: inline-block"`. That's all lineset needs.
 
 ## With a class
 
 To style groups with a class instead, for example Tailwind's `inline-block` or `whitespace-nowrap`, pass a class and a `null` style:
 
 ```tsx
-<WordHug className="inline-block" style={null}>{"Fresh bread [delivered daily]"}</WordHug>
+<LineSet className="inline-block" style={null}>{"Fresh bread [delivered daily]"}</LineSet>
 ```
 
 The prop is `className` in React and `class` everywhere else. In Vue, write `:style="null"`.
@@ -25,7 +25,7 @@ The prop is `className` in React and `class` everywhere else. In Vue, write `:st
 `as` changes the element that wraps each group. It defaults to `span`:
 
 ```tsx
-<WordHug as="b">{"Fresh bread [delivered daily]"}</WordHug>
+<LineSet as="b">{"Fresh bread [delivered daily]"}</LineSet>
 // → Fresh bread <b style="display: inline-block">delivered daily</b>
 ```
 
@@ -33,7 +33,7 @@ React, Vue and Solid also accept a component; Svelte, Astro, the HTML string and
 
 ## Balanced headings
 
-wordhug works with `text-wrap: balance`: the browser still balances the lines, treating each group as a single word.
+lineset works with `text-wrap: balance`: the browser still balances the lines, treating each group as a single word.
 
 ```css
 h1 {
@@ -42,7 +42,7 @@ h1 {
 ```
 
 <Demo label="text-wrap: balance" width={22}>
-  <p style="text-wrap: balance"><WordHug text="Fresh bread [delivered daily] to [your door], [only $3] a loaf" /></p>
+  <p style="text-wrap: balance"><LineSet text="Fresh bread [delivered daily] to [your door], [only $3] a loaf" /></p>
 </Demo>
 
 ## Things to know

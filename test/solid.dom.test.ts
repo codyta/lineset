@@ -1,16 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { createComponent, createSignal, flush } from "solid-js";
 import { render } from "@solidjs/web";
-import { WordHug, wordhug } from "../src/solid";
+import { LineSet, lineset } from "../src/solid";
 
-describe("Solid WordHug in the browser", () => {
+describe("Solid LineSet in the browser", () => {
   it("renders groups and updates when the props change", () => {
     const [text, setText] = createSignal<string | null>("[a b] c");
     const [style, setStyle] = createSignal<string | null | undefined>(undefined);
     const el = document.createElement("div");
     const dispose = render(
       () =>
-        createComponent(WordHug, {
+        createComponent(LineSet, {
           get children() {
             return text();
           },
@@ -44,7 +44,7 @@ describe("Solid WordHug in the browser", () => {
     const el = document.createElement("div");
     const dispose = render(
       () =>
-        createComponent(WordHug, {
+        createComponent(LineSet, {
           get text() {
             return text();
           },
@@ -69,7 +69,7 @@ describe("Solid WordHug in the browser", () => {
     };
     const dispose = render(
       () =>
-        createComponent(WordHug, {
+        createComponent(LineSet, {
           get children() {
             const b = document.createElement("b");
             b.textContent = price();
@@ -86,11 +86,11 @@ describe("Solid WordHug in the browser", () => {
     dispose();
   });
 
-  it("wordhug re-renders when called inside a reactive expression", () => {
+  it("lineset re-renders when called inside a reactive expression", () => {
     const [text, setText] = createSignal("[a b] c");
     const el = document.createElement("div");
-    // Equivalent of `{wordhug(text(), ...)}` in JSX: the compiler wraps the expression in a function.
-    const dispose = render(() => (() => wordhug(text(), { class: "g" })) as unknown as Element, el);
+    // Equivalent of `{lineset(text(), ...)}` in JSX: the compiler wraps the expression in a function.
+    const dispose = render(() => (() => lineset(text(), { class: "g" })) as unknown as Element, el);
     expect(el.innerHTML).toBe('<span class="g" style="display: inline-block;">a b</span> c');
     setText("d [e]");
     flush();

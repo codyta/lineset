@@ -1,6 +1,6 @@
-// Times wordhugRichText on large inputs. Run `npm run build` first, then `npm run bench`.
+// Times linesetRichText on large inputs. Run `npm run build` first, then `npm run bench`.
 import { performance } from "node:perf_hooks";
-import { wordhugRichText } from "../dist/index.js";
+import { linesetRichText } from "../dist/index.js";
 
 // Shapes like a ProseMirror or TipTap document.
 const text = (value, bold = false) => ({ type: "text", text: value, marks: bold ? [{ type: "bold" }] : [] });
@@ -14,22 +14,22 @@ const cases = {
         : [text("Fresh bread delivered daily to your door, "), text("only $3", true), text(" a loaf.")],
     );
     return () => {
-      for (const paragraph of doc) wordhugRichText(paragraph);
+      for (const paragraph of doc) linesetRichText(paragraph);
     };
   },
   "one paragraph, 2,000 nodes, 1,000 groups": () => {
     const busy = Array.from({ length: 2_000 }, (_, i) => text(i % 2 ? "[ăn mặc " : "đẹp] hơn ", i % 3 === 0));
-    return () => wordhugRichText(busy);
+    return () => linesetRichText(busy);
   },
   "groups nested 500 deep": () => {
     const deep = [text("[".repeat(500) + "a" + "]".repeat(500))];
-    return () => wordhugRichText(deep);
+    return () => linesetRichText(deep);
   },
   "100 links as marks, each cut by a group": () => {
     const isLink = (node) => node.marks.some((mark) => mark.type === "link");
     const link = (value) => ({ type: "text", text: value, marks: [{ type: "link" }] });
     const nodes = Array.from({ length: 100 }, () => [text("[see the "), link("menu] page")]).flat();
-    return () => wordhugRichText(nodes, { isLink });
+    return () => linesetRichText(nodes, { isLink });
   },
 };
 

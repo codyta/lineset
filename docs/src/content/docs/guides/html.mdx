@@ -1,14 +1,14 @@
 ---
 title: HTML string
-description: wordhugHtml renders text to an escaped HTML string, for any framework or none.
+description: linesetHtml renders text to an escaped HTML string, for any framework or none.
 ---
 
-`wordhugHtml` turns text into an HTML string, for server templates, `innerHTML`, emails or any framework without its own wordhug component.
+`linesetHtml` turns text into an HTML string, for server templates, `innerHTML`, emails or any framework without its own lineset component.
 
 ```ts
-import { wordhugHtml } from "wordhug";
+import { linesetHtml } from "lineset";
 
-wordhugHtml("Fish & [chips]", { class: "nowrap" });
+linesetHtml("Fish & [chips]", { class: "nowrap" });
 // → 'Fish &amp; <span class="nowrap" style="display: inline-block">chips</span>'
 ```
 

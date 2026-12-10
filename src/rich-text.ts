@@ -1,21 +1,21 @@
 import { matchBrackets, parseParts, type MixedNode } from "./parse";
 
 /** What a group becomes when no `createGroup` option is given. */
-export interface WordhugRichTextGroup<N> {
+export interface LinesetRichTextGroup<N> {
   type: "group";
-  children: (N | WordhugRichTextGroup<N>)[];
+  children: (N | LinesetRichTextGroup<N>)[];
 }
 
 /** A field name of any node type in `N`, so a field only text nodes have, like `text`, is allowed. */
 type FieldOf<N> = N extends unknown ? Extract<keyof N, string> : never;
 
-export interface WordhugRichTextOptions<N> {
+export interface LinesetRichTextOptions<N> {
   /** The field a text node keeps its text in. Default: `"text"`. */
   textField?: FieldOf<N>;
   /**
    * A field to keep unique, such as Sanity's `"_key"`. When a node is cut in
    * two, the pieces get `abc`, `abc-1`, `abc-2`…, and each group gets its
-   * `key` (`wordhug-0`, `wordhug-1`…). Default: none.
+   * `key` (`lineset-0`, `lineset-1`…). Default: none.
    */
   keyField?: FieldOf<N>;
   /**
@@ -39,11 +39,11 @@ export interface WordhugRichTextOptions<N> {
   setText?: (node: N, text: string) => N;
 }
 
-export interface WordhugRichTextGroupOption<N, G> {
+export interface LinesetRichTextGroupOption<N, G> {
   /**
    * What a group becomes. `children` are your nodes and any groups inside
-   * this one, in order. `key` is unique within one call (`wordhug-0`,
-   * `wordhug-1`…), and `depth` is 0 for a group that isn't inside another.
+   * this one, in order. `key` is unique within one call (`lineset-0`,
+   * `lineset-1`…), and `depth` is 0 for a group that isn't inside another.
    * Return an array to put several nodes in the group's place, for formats
    * that can't nest, such as the same nodes with a mark named after `key`.
    * Default: `{ type: "group", children }`.
@@ -66,17 +66,17 @@ export interface WordhugRichTextGroupOption<N, G> {
  * groups, the whole list comes back unchanged.
  */
 // The createGroup overload comes first, so TypeScript types its parameters from it.
-export function wordhugRichText<N, G>(
+export function linesetRichText<N, G>(
   nodes: readonly N[],
-  options: WordhugRichTextOptions<N> & WordhugRichTextGroupOption<N, G>,
+  options: LinesetRichTextOptions<N> & LinesetRichTextGroupOption<N, G>,
 ): (N | G)[];
-export function wordhugRichText<N>(
+export function linesetRichText<N>(
   nodes: readonly N[],
-  options?: WordhugRichTextOptions<N>,
-): (N | WordhugRichTextGroup<N>)[];
-export function wordhugRichText<N, G>(
+  options?: LinesetRichTextOptions<N>,
+): (N | LinesetRichTextGroup<N>)[];
+export function linesetRichText<N, G>(
   nodes: readonly N[],
-  options: WordhugRichTextOptions<N> & Partial<WordhugRichTextGroupOption<N, G>> = {},
+  options: LinesetRichTextOptions<N> & Partial<LinesetRichTextGroupOption<N, G>> = {},
 ): (N | G)[] {
   const field: string = options.textField ?? "text";
   const keyField: string | undefined = options.keyField;
@@ -179,7 +179,7 @@ export function wordhugRichText<N, G>(
         if ("start" in node.value) current = node.value.start;
         else out.push(nodes[node.value.whole]!);
       } else {
-        const key = `wordhug-${groups++}`;
+        const key = `lineset-${groups++}`;
         const children = render(node.children, depth + 1);
         if (children.length === 0) return;
         const made = createGroup(children as (N | object)[], { key, depth });
@@ -258,7 +258,7 @@ function keepAroundLinks<N>(
       kept.add(open);
       kept.add(close);
       onWarning?.(
-        `wordhug: the group ${JSON.stringify(joined.slice(open, close + 1))} would cut a link in two, ` +
+        `lineset: the group ${JSON.stringify(joined.slice(open, close + 1))} would cut a link in two, ` +
           "so its brackets are kept as text. Put the brackets around the whole link, or outside it.",
       );
     }
