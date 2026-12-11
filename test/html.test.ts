@@ -8,6 +8,12 @@ describe("linesetHtml", () => {
     );
   });
 
+  it("keeps text touching a group in the group", () => {
+    expect(linesetHtml("Hello [big world], ([today])!")).toBe(
+      'Hello <span style="display: inline-block">big world,</span> <span style="display: inline-block">(today)!</span>',
+    );
+  });
+
   it("supports a custom tag, class, null style and nesting", () => {
     expect(linesetHtml("[a [b]]", { as: "b", class: "nowrap", style: null })).toBe(
       '<b class="nowrap">a <b class="nowrap">b</b></b>',

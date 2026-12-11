@@ -14,6 +14,12 @@ describe("Astro LineSet", () => {
     );
   });
 
+  it("keeps text touching a group in the group", async () => {
+    expect(await render({ text: "Hello [big world], ([today])!" })).toBe(
+      'Hello <span style="display: inline-block">big world,</span> <span style="display: inline-block">(today)!</span>',
+    );
+  });
+
   it("supports a custom tag, class, null style and nesting", async () => {
     expect(await render({ text: "[a [b]]", as: "b", class: "nowrap", style: null })).toBe(
       '<b class="nowrap">a <b class="nowrap">b</b></b>',
@@ -33,7 +39,7 @@ describe("Astro LineSet", () => {
   it("keeps elements and expressions in the children", async () => {
     const html = await (await AstroContainer.create()).renderToString(Children);
     expect(html).toBe(
-      'Buy <span class="nowrap" style="display: inline-block">only <strong>$9 &amp; up</strong> today</span>, see <code>[code]</code>',
+      'Buy <span class="nowrap" style="display: inline-block">only <strong>$9 &amp; up</strong> today,</span> see <code>[code]</code>',
     );
   });
 

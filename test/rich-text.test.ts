@@ -17,6 +17,15 @@ describe("linesetRichText", () => {
     ]);
   });
 
+  it("keeps text touching a group in the group", () => {
+    expect(linesetRichText([span("a", "Hello [big world], ([today])!")])).toEqual([
+      span("a", "Hello "),
+      { type: "group", children: [span("a", "big world,")] },
+      span("a", " "),
+      { type: "group", children: [span("a", "(today)!")] },
+    ]);
+  });
+
   it("keeps keys unique with keyField: cut pieces get -1, -2 and groups get their own key", () => {
     const children = [span("a", "Fresh bread [delivered daily] to you", ["em"])];
     expect(linesetRichText(children, { keyField: "_key" })).toEqual([

@@ -45,7 +45,7 @@ describe("rehypeLineset", () => {
 
   it("lets a group contain inline formatting", () => {
     expect(md("Buy [only **$9** today], or [*soon*]")).toBe(
-      `<p>Buy ${SPAN}only <strong>$9</strong> today</span>, or ${SPAN}<em>soon</em></span></p>`,
+      `<p>Buy ${SPAN}only <strong>$9</strong> today,</span> or ${SPAN}<em>soon</em></span></p>`,
     );
   });
 

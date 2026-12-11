@@ -12,6 +12,12 @@ describe("Solid LineSet", () => {
     );
   });
 
+  it("keeps text touching a group in the group", () => {
+    expect(ssr({ children: "Hello [big world], ([today])!" }).replace(/ _hk=\S+/g, "")).toBe(
+      'Hello <span style="display:inline-block">big world,</span> <span style="display:inline-block">(today)!</span>',
+    );
+  });
+
   it("renders the text prop, which wins over children", () => {
     const strip = (html: string) => html.replace(/ _hk=\S+/g, "");
     expect(strip(ssr({ text: "Hello [big world]" }))).toBe('Hello <span style="display:inline-block">big world</span>');
