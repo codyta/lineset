@@ -13,6 +13,12 @@ describe("Vue LineSet", () => {
     );
   });
 
+  it("keeps text touching a group in the group", async () => {
+    expect(await ssr({}, "Hello [big world], ([today])!")).toBe(
+      '<!--[-->Hello <span style="display:inline-block;">big world,</span> <span style="display:inline-block;">(today)!</span><!--]-->',
+    );
+  });
+
   it("renders the text prop, which wins over the slot", async () => {
     expect(await ssr({ text: "Hello [big world]" }, "")).toBe(
       '<!--[-->Hello <span style="display:inline-block;">big world</span><!--]-->',

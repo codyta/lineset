@@ -34,8 +34,10 @@ const WHITESPACE = /[ \t\n\r\f\v]+/g;
  * - Brackets without a partner (`a ] b`, `a [ b`) are kept as literal text.
  * - Runs of whitespace collapse to a single space, and whitespace at the start
  *   and end of the input and of each group is dropped.
- * - Text directly touching a bracket stays attached: `(see [p. 3])` keeps the
- *   `(see ` and `)` around the group without extra spaces.
+ * - Text touching a group with no space between moves into the group, so a
+ *   line can't break between them: `(see [p. 3])` becomes `(see ` and the
+ *   group `p. 3)`. In scripts written without spaces, such as Japanese, only
+ *   punctuation moves.
  * - Empty groups (`[]`, `[  ]`) are removed.
  * - `\[` and `\]` are literal brackets: they never open or close a group, and
  *   the backslash is removed. A backslash before anything else is kept as is.
@@ -78,7 +80,10 @@ export function parseParts<T>(
     if (i === top.end) {
       pushText(top.nodes, input.slice(start, i));
       stack.pop();
-      stack[stack.length - 1]!.nodes.push({ type: "group", children: normalize(top.nodes, keepWhitespace, true) });
+      stack[stack.length - 1]!.nodes.push({
+        type: "group",
+        children: attachTouching(normalize(top.nodes, keepWhitespace, true)),
+      });
       start = i + 1;
       continue;
     }
@@ -98,7 +103,52 @@ export function parseParts<T>(
 
   const root = stack[0]!.nodes;
   pushText(root, input.slice(start));
-  return normalize(root, keepWhitespace);
+  return attachTouching(normalize(root, keepWhitespace));
+}
+
+/**
+ * Characters in scripts written without spaces between words, such as Chinese,
+ * Japanese and Thai. A line can break between any two of them, so they don't
+ * join a group they touch; their punctuation (`「」、。`) does.
+ */
+const NO_SPACE_SCRIPTS =
+  "\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Bopomofo}" +
+  "\\p{Script=Thai}\\p{Script=Lao}\\p{Script=Khmer}\\p{Script=Myanmar}";
+const TOUCHING_BEFORE = new RegExp(`[^\\s${NO_SPACE_SCRIPTS}]+$`, "u");
+const TOUCHING_AFTER = new RegExp(`^[^\\s${NO_SPACE_SCRIPTS}]+`, "u");
+
+/**
+ * Move text that touches a group, with no space between, into the group:
+ * `[a b],` becomes `[a b,]` and `"[a b]"` becomes `["a b"]`. A browser can
+ * break a line on either side of an inline-block, even before a comma, so
+ * text left outside could end up on another line than the group it touches.
+ * Only the groups directly in `nodes` are changed: nested groups were handled
+ * when they closed, which keeps this free of recursion.
+ */
+function attachTouching<T>(nodes: MixedNode<T>[]): MixedNode<T>[] {
+  for (let i = 0; i < nodes.length; i++) {
+    const group = nodes[i]!;
+    if (group.type !== "group") continue;
+
+    const before = nodes[i - 1];
+    const lead = before?.type === "text" ? TOUCHING_BEFORE.exec(before.value)?.[0] : undefined;
+    if (before?.type === "text" && lead) {
+      before.value = before.value.slice(0, -lead.length);
+      const first = group.children[0];
+      if (first?.type === "text") first.value = lead + first.value;
+      else group.children.unshift({ type: "text", value: lead });
+    }
+
+    const after = nodes[i + 1];
+    const tail = after?.type === "text" ? TOUCHING_AFTER.exec(after.value)?.[0] : undefined;
+    if (after?.type === "text" && tail) {
+      after.value = after.value.slice(tail.length);
+      const last = group.children[group.children.length - 1];
+      if (last?.type === "text") last.value += tail;
+      else group.children.push({ type: "text", value: tail });
+    }
+  }
+  return nodes.filter((node) => node.type !== "text" || node.value !== "");
 }
 
 const ESCAPED_BRACKET = /\\([[\]])/g;

@@ -8,6 +8,10 @@ describe("linesetMarkup", () => {
     expect(linesetMarkup("Fish &amp; [chips &lt;now&gt;]")).toBe(`Fish &amp; ${G}chips &lt;now&gt;</span>`);
   });
 
+  it("keeps text touching a group in the group", () => {
+    expect(linesetMarkup("<p>Hello [big world], ([today])!</p>")).toBe(`<p>Hello ${G}big world,</span> ${G}(today)!</span></p>`);
+  });
+
   it("lets a group contain inline elements", () => {
     expect(linesetMarkup('Buy [only <strong class="x">$9</strong> today]')).toBe(
       `Buy ${G}only <strong class="x">$9</strong> today</span>`,

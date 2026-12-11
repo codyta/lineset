@@ -17,6 +17,13 @@ describe("LineSet", () => {
     );
   });
 
+  it("keeps text touching a group in the group", () => {
+    const { container } = render(<LineSet>{"Hello [big world], ([today])!"}</LineSet>);
+    expect(container.innerHTML).toBe(
+      'Hello <span style="display: inline-block;">big world,</span> <span style="display: inline-block;">(today)!</span>',
+    );
+  });
+
   it("renders the text prop, which wins over children", () => {
     const { container } = render(
       <>

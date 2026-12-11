@@ -53,12 +53,29 @@ describe("parseBrackets", () => {
     ]);
   });
 
-  it("keeps text that touches a bracket attached", () => {
-    expect(parseBrackets("(see [page 3])")).toEqual([
-      t("(see "),
-      g(t("page 3")),
-      t(")"),
+  it("moves text that touches a group into it, so a line can't break between them", () => {
+    expect(parseBrackets("(see [page 3])")).toEqual([t("(see "), g(t("page 3)"))]);
+    expect(parseBrackets("Hello [big world], today")).toEqual([t("Hello "), g(t("big world,")), t(" today")]);
+    expect(parseBrackets('He said "[on sale]!" twice')).toEqual([t("He said "), g(t('"on sale!"')), t(" twice")]);
+    expect(parseBrackets("[New York]'s $[9.99] [50]% off")).toEqual([
+      g(t("New York's")),
+      t(" "),
+      g(t("$9.99")),
+      t(" "),
+      g(t("50%")),
+      t(" off"),
     ]);
+    expect(parseBrackets("un[believable] news")).toEqual([g(t("unbelievable")), t(" news")]);
+  });
+
+  it("moves touching text into a nested group, and between groups to the first", () => {
+    expect(parseBrackets("[a [b c], d]")).toEqual([g(t("a "), g(t("b c,")), t(" d"))]);
+    expect(parseBrackets("[a],[b]")).toEqual([g(t("a,")), g(t("b"))]);
+  });
+
+  it("moves only punctuation from scripts written without spaces", () => {
+    expect(parseBrackets("「[東京タワー]」に行く")).toEqual([g(t("「東京タワー」")), t("に行く")]);
+    expect(parseBrackets("ไป[กรุงเทพ]ครับ")).toEqual([t("ไป"), g(t("กรุงเทพ")), t("ครับ")]);
   });
 
   it("drops empty groups without doubling spaces", () => {
@@ -117,6 +134,31 @@ describe("parseParts", () => {
   it("trims whitespace only next to group and text edges, not items", () => {
     expect(parseParts(["  [ ", item, " ]  "])).toEqual([
       { type: "group", children: [{ type: "item", value: item }] },
+    ]);
+  });
+
+  it("moves touching text into a group that ends in an item, but never moves an item", () => {
+    expect(parseParts(["([", item, "]),"])).toEqual([
+      {
+        type: "group",
+        children: [
+          { type: "text", value: "(" },
+          { type: "item", value: item },
+          { type: "text", value: ")," },
+        ],
+      },
+    ]);
+    expect(parseParts(["[a b]", item, "!"])).toEqual([
+      { type: "group", children: [{ type: "text", value: "a b" }] },
+      { type: "item", value: item },
+      { type: "text", value: "!" },
+    ]);
+  });
+
+  it("stops at any whitespace when keeping whitespace", () => {
+    expect(parseParts(["x[a b],\n\tc"], { keepWhitespace: true })).toEqual([
+      { type: "group", children: [{ type: "text", value: "xa b," }] },
+      { type: "text", value: "\n\tc" },
     ]);
   });
 

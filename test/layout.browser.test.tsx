@@ -96,6 +96,22 @@ describe("layout in a real browser", () => {
     expect(group.getBoundingClientRect().width).toBeGreaterThan(el.getBoundingClientRect().width);
   });
 
+  // At 16ch, "Hello big world" fits on the first line but "Hello big world," doesn't.
+  it("can leave a comma outside a group on the next line (control)", () => {
+    const el = mount(16);
+    el.innerHTML = 'Hello <span style="display: inline-block">big world</span>, today';
+    expect(topOf(el, ",")).toBeGreaterThan(topOf(el, "world"));
+  });
+
+  it("keeps punctuation touching a group on the group's line", () => {
+    const el = render("Hello [big world], today", 16);
+    expect(topOf(el, ",")).toBe(topOf(el, "world"));
+    expect(topOf(el, "today")).toBeGreaterThan(topOf(el, "world"));
+
+    const quoted = render('He said "[big world]" today', 12);
+    expect(topOf(quoted, '"')).toBe(topOf(quoted, "big"));
+  });
+
   it("keeps a phrase together through the React component", async () => {
     const el = mount(12);
     const root = createRoot(el);
